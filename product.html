@@ -504,6 +504,9 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
+    const KIT_INFO_IMG_1 = "https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/images/kit-includes.png";
+    const KIT_INFO_IMG_2 = "https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/images/size-selector.png";
+
     // Global variables
     let supabaseClient = null;
     let products = [];
@@ -519,6 +522,14 @@
 
     function goToCart() {
       window.location.href = 'cart.html';
+    }
+
+    function getProductImages(product) {
+      return [
+        product.image,
+        product.image2 || KIT_INFO_IMG_1,
+        product.image3 || KIT_INFO_IMG_2
+      ];
     }
 
     function addToCart() {
@@ -614,11 +625,7 @@
 
       function updateImage(newIndex) {
         if (newIndex === currentImageIndex) return;
-        const images = [
-          currentProduct.image,
-          currentProduct.image2 || currentProduct.image,
-          currentProduct.image3 || currentProduct.image
-        ];
+        const images = getProductImages(currentProduct);
 
         const currentMainImage = document.getElementById('mainImage');
         const newImg = document.createElement('img');
@@ -659,11 +666,7 @@
         descAreaElem.innerHTML = descParagraphs
           .map(p => `<p>${p.replace(/\n/g, '<br/>')}</p>`).join('');
 
-        const images = [
-          currentProduct.image,
-          currentProduct.image2 || currentProduct.image,
-          currentProduct.image3 || currentProduct.image
-        ];
+        const images = getProductImages(currentProduct);
 
         mainImage.src = images[0];
         currentImageIndex = 0;
