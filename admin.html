@@ -254,16 +254,17 @@
       const category = document.getElementById('categoryInput').value;
       const isCustomKit = document.getElementById('isCustomKitCheckbox').checked;
       const productData = {
-        title,
-        desc,
-        priceS1C16,
-        priceS1C20,
-        priceS2C20,
-        priceS2C24,
-        image,
-        category,
-        isCustomKit
-      };
+ 	 id: index === '' ? Date.now().toString() : products[parseInt(index)].id,
+ 	 title,
+ 	 desc,
+	  priceS1C16,
+	  priceS1C20,
+	  priceS2C20,
+ 	  priceS2C24,
+	  image,
+	  category,
+	  isCustomKit
+   };
       if (index === '') {
         products.push(productData);
       } else {
