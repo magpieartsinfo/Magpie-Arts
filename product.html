@@ -743,4 +743,127 @@
 
       function renderReview(product) {
         let reviews = loadReview(product);
-        let avg = reviews.length > 0 ? (reviews.reduce((acc, r) => acc + r.stars, 0) / reviews.length).toFixed(1) : 0
+        let avg = reviews.length > 0 ? (reviews.reduce((acc, r) => acc + r.stars, 0) / reviews.length).toFixed(1) : 0;
+        let count = reviews.length;
+        stars.forEach((star, i) => star.classList.toggle("selected", i < Math.round(avg)));
+        document.getElementById("reviewCount").textContent = count ? `(${count} review${count > 1 ? "s" : ""}, avg ${avg}★)` : "(0 reviews)";
+        submitBtn.disabled = true;
+      }
+
+      function getReviewKey(product) {
+        return "review_" + (product.title || "").replace(/\s+/g, "_");
+      }
+
+      function loadReview(product) {
+        const key = getReviewKey(product);
+        return JSON.parse(localStorage.getItem(key) || "[]");
+      }
+
+      async function saveReviewToSupabase(product, stars) {
+        const { error } = await supabaseClient.from('reviews').insert([{
+          product_title: product.title,
+          stars: stars,
+          timestamp: Date.now()
+        }]);
+        if (error) console.error("Review save error:", error);
+      }
+
+      async function loadReviewsFromSupabase(product) {
+        const { data, error } = await supabaseClient.from('reviews').select('*').eq('product_title', product.title);
+        return error ? [] : data || [];
+      }
+
+      async function renderReviewFromSupabase(product) {
+        let reviews = await loadReviewsFromSupabase(product);
+        let avg = reviews.length > 0 ? (reviews.reduce((acc, r) => acc + r.stars, 0) / reviews.length).toFixed(1) : 0;
+        let count = reviews.length;
+        stars.forEach((star, i) => star.classList.toggle("selected", i < Math.round(avg)));
+        document.getElementById("reviewCount").textContent = count ? `(${count} review${count > 1 ? "s" : ""}, avg ${avg}★)` : "(0 reviews)";
+        submitBtn.disabled = true;
+      }
+
+      function createOptionButtons(container, options, groupName) {
+        container.innerHTML = '';
+        options.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = opt.label;
+          btn.onclick = () => selectOption(groupName, idx);
+          if ((groupName === 'size' && idx === selectedOpts.size) ||
+              (groupName === 'palette' && idx === selectedOpts.palette)) {
+            btn.classList.add('selected');
+          }
+          container.appendChild(btn);
+        });
+      }
+
+      function selectOption(group, idx) {
+        selectedOpts[group] = idx;
+        const container = group === 'size' ? sizeOptionsElem : paletteOptionsElem;
+        Array.from(container.children).forEach((btn, i) =>
+          btn.classList.toggle('selected', i === idx));
+        if (group === 'size') {
+          updatePaletteOptions(idx);
+        }
+        updatePrice();
+      }
+
+      function updatePaletteOptions(sizeIdx) {
+        const paletteBtns = paletteOptionsElem.querySelectorAll("button");
+        if (sizeIdx === 0) {
+          paletteBtns[0].disabled = false;
+          paletteBtns[1].disabled = false;
+          paletteBtns[2].disabled = true;
+          if (selectedOpts.palette === 2) selectOption('palette', 0);
+        } else {
+          paletteBtns[0].disabled = true;
+          paletteBtns[1].disabled = false;
+          paletteBtns[2].disabled = false;
+          if (selectedOpts.palette === 0) selectOption('palette', 1);
+        }
+      }
+
+      function updatePrice() {
+        if (!currentProduct) return;
+        let price = 0;
+        if (selectedOpts.size === 0 && selectedOpts.palette === 0) price = currentProduct.priceS1C16 || 0;
+        else if (selectedOpts.size === 0 && selectedOpts.palette === 1) price = currentProduct.priceS1C20 || 0;
+        else if (selectedOpts.size === 1 && selectedOpts.palette === 1) price = currentProduct.priceS2C20 || 0;
+        else if (selectedOpts.size === 1 && selectedOpts.palette === 2) price = currentProduct.priceS2C24 || 0;
+        productPriceElem.innerText = 'Rs. ' + price.toLocaleString();
+      }
+
+      function buyNow(e) {
+        e.preventDefault();
+        if (!currentProduct) {
+          alert("Invalid product");
+          return;
+        }
+        const sizeOption = selectedOpts.size === 0 ? '10x12 Inch' : '18x20 Inch';
+        let paletteOption = ['16 colors', '20 colors', '24 colors'][selectedOpts.palette];
+        let price = [currentProduct.priceS1C16, currentProduct.priceS1C20, currentProduct.priceS2C20, currentProduct.priceS2C24][
+          selectedOpts.size * 2 + (selectedOpts.palette - (selectedOpts.size === 0 ? 0 : 1))
+        ];
+
+        const orderItem = {
+          id: currentProduct.id || Date.now(),
+          title: currentProduct.title,
+          size: sizeOption,
+          palette: paletteOption,
+          price: price,
+          quantity: 1,
+          image: currentProduct.image,
+          isCustomKit: currentProduct.isCustomKit
+        };
+        sessionStorage.setItem('directOrder', JSON.stringify(orderItem));
+        window.location.href = 'checkout.html';
+      }
+
+      orderForm.addEventListener('submit', buyNow);
+
+      // Start loading
+      fetchProducts();
+    });
+  </script>
+</body>
+</html>
