@@ -269,7 +269,6 @@
       text-align: center;
     }
     
-    /* Product Rating Styles */
     .product-rating {
       display: flex;
       flex-direction: column;
@@ -367,74 +366,73 @@
     }
     
     .footer-contact {
-  background: #172a59;
-  color: #dde6f0;
-  padding: 30px 15px 20px;
-  text-align: center;
-  font-family: Arial, sans-serif;
-  user-select: none;
-  margin-top: 40px;
-  border-radius: 20px 20px 0 0;
-  width: 100%;
-  max-width: 100vw;
-}
-.contact-info {
-  max-width: 100%;
-  margin: 0 auto 20px auto;
-}
-.contact-info p {
-  margin: 8px 0;
-  font-size: 1rem;
-  color: #dde6f0;
-  line-height: 1.5;
-}
-.contact-info strong {
-  font-size: 1.1rem;
-  color: #fff;
-}
-.contact-info a {
-  color: #fff !important;
-  text-decoration: underline;
-}
+      background: #172a59;
+      color: #dde6f0;
+      padding: 30px 15px 20px;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      user-select: none;
+      margin-top: 40px;
+      border-radius: 20px 20px 0 0;
+      width: 100%;
+      max-width: 100vw;
+    }
+    .contact-info {
+      max-width: 100%;
+      margin: 0 auto 20px auto;
+    }
+    .contact-info p {
+      margin: 8px 0;
+      font-size: 1rem;
+      color: #dde6f0;
+      line-height: 1.5;
+    }
+    .contact-info strong {
+      font-size: 1.1rem;
+      color: #fff;
+    }
+    .contact-info a {
+      color: #fff !important;
+      text-decoration: underline;
+    }
 
-.social-icons {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 20px;
-  margin-top: 20px;
-  flex-wrap: wrap;
-}
-.social-icons a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  margin: 0;
-  transition: transform 0.18s ease;
-  text-decoration: none;
-}
-.social-icons a:hover {
-  transform: scale(1.12);
-}
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    .social-icons a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      margin: 0;
+      transition: transform 0.18s ease;
+      text-decoration: none;
+    }
+    .social-icons a:hover {
+      transform: scale(1.12);
+    }
 
-.social-icons img {
-  width: 38px;
-  height: 38px;
-  object-fit: contain;
-  border-radius: 12px;
-  display: inline-block;
-  vertical-align: middle;
-  box-shadow: 0 2px 8px rgba(35, 77, 211, 0.3);
-  background: #fff;
-  padding: 4px;
-  transition: box-shadow 0.22s ease;
-}
-.social-icons a:hover img {
-  box-shadow: 0 4px 16px rgba(35, 77, 211, 0.45);
-}
+    .social-icons img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      border-radius: 12px;
+      display: inline-block;
+      vertical-align: middle;
+      box-shadow: 0 2px 8px rgba(35, 77, 211, 0.3);
+      background: #fff;
+      padding: 4px;
+      transition: box-shadow 0.22s ease;
+    }
+    .social-icons a:hover img {
+      box-shadow: 0 4px 16px rgba(35, 77, 211, 0.45);
+    }
     
-    /* Side Menu Styles */
     .side-menu {
       position: fixed;
       top: 0;
@@ -504,7 +502,6 @@
       color: #e84265;
     }
     
-    /* Order Lookup Modal Styles */
     .order-lookup-modal {
       position: fixed;
       top: 0;
@@ -616,12 +613,13 @@
       padding: 15px;
       margin-bottom: 12px;
       border-left: 4px solid #3c59ff;
+      margin-top: 14px;
     }
     
     .order-id {
       font-weight: 700;
       color: #3c59ff;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
     
     .order-detail {
@@ -651,69 +649,62 @@
     }
     
     .product-item {
-      padding: 5px 0;
-    }
-    
-    .product-details {
-      font-size: 0.9rem;
-      color: #777;
+      padding: 4px 0;
+      font-size: 0.95rem;
     }
     
     .no-orders-message {
       text-align: center;
-      padding: 30px;
+      padding: 25px 15px;
       color: #666;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
     }
- 
-    
-/* Responsive adjustments */
-@media (min-width: 768px) {
-  .footer-contact {
-    padding: 36px 20px 28px;
-    margin-top: 50px;
-    border-radius: 30px 30px 0 0;
-  }
-  
-  .contact-info p {
-    font-size: 1.05rem;
-  }
-  
-  .social-icons {
-    gap: 25px;
-    margin-top: 25px;
-  }
-  
-  .social-icons img {
-    width: 40px;
-    height: 40px;
-  }
-}
 
-@media (max-width: 480px) {
-  .footer-contact {
-    padding: 20px 10px 15px;
-    margin-top: 30px;
-    border-radius: 15px 15px 0 0;
-  }
-  
-  .contact-info p {
-    font-size: 0.9rem;
-  }
-  
-  .social-icons {
-    gap: 15px;
-  }
-  
-  .social-icons img {
-    width: 32px;
-    height: 32px;
-  }
-}
+    @media (min-width: 768px) {
+      .footer-contact {
+        padding: 36px 20px 28px;
+        margin-top: 50px;
+        border-radius: 30px 30px 0 0;
+      }
+      
+      .contact-info p {
+        font-size: 1.05rem;
+      }
+      
+      .social-icons {
+        gap: 25px;
+        margin-top: 25px;
+      }
+      
+      .social-icons img {
+        width: 40px;
+        height: 40px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .footer-contact {
+        padding: 20px 10px 15px;
+        margin-top: 30px;
+        border-radius: 15px 15px 0 0;
+      }
+      
+      .contact-info p {
+        font-size: 0.9rem;
+      }
+      
+      .social-icons {
+        gap: 15px;
+      }
+      
+      .social-icons img {
+        width: 32px;
+        height: 32px;
+      }
+    }
   </style>
 </head>
 <body>
-  <!-- Side Menu -->
   <div id="sideMenu" class="side-menu">
     <ul>
       <li><a href="#" onclick="menuFilter('All');return false;">Paint By Number</a></li>
@@ -727,7 +718,6 @@
   </div>
   <div id="menuOverlay" class="menu-overlay"></div>
 
-  <!-- Order Lookup Modal -->
   <div id="orderLookupModal" class="order-lookup-modal">
     <div class="modal-bg"></div>
     <div class="modal-content">
@@ -796,16 +786,15 @@
       <p> Address: 285, Manmandir Residency, Ankleshwar, Gujarat-393001
       </p>
     </div>
-  <!-- Policy links like index.html -->
-  <div class="policy-links">
-    <a href="terms-and-conditions.html" style="color: #dde6f0; text-decoration: underline; margin-right: 12px;">Terms & Conditions</a>
-    <a href="privacy-policy.html" style="color: #dde6f0; text-decoration: underline; margin-right: 12px;">Privacy Policy</a>
-    <a href="return-policy.html" style="color: #dde6f0; text-decoration: underline; margin-right: 12px;">Return Policy</a>
-    <a href="refund-policy.html" style="color: #dde6f0; text-decoration: underline; margin-right: 12px;">Refund Policy</a>
-    <a href="shipping-policy.html" style="color: #dde6f0; text-decoration: underline;">Shipping Policy</a>
-  </div>
+    <div class="policy-links">
+      <a href="terms-and-conditions.html" style="color: #dde6f0; text-decoration: underline; margin-right: 12px;">Terms & Conditions</a>
+      <a href="privacy-policy.html" style="color: #dde6f0; text-decoration: underline; margin-right: 12px;">Privacy Policy</a>
+      <a href="return-policy.html" style="color: #dde6f0; text-decoration: underline; margin-right: 12px;">Return Policy</a>
+      <a href="refund-policy.html" style="color: #dde6f0; text-decoration: underline; margin-right: 12px;">Refund Policy</a>
+      <a href="shipping-policy.html" style="color: #dde6f0; text-decoration: underline;">Shipping Policy</a>
+    </div>
     <nav class="social-icons" aria-label="Social media links" role="navigation">
-      <a href="https://api.whatsapp.com/send?phone=9181283685" target="_blank" aria-label="WhatsApp">
+      <a href="https://api.whatsapp.com/send?phone=918128136985" target="_blank" aria-label="WhatsApp">
         <img src="https://raw.githubusercontent.com/magpieartsinfo/magpiearts-assets/main/magpie-arts-site/images/whatsapp-icon.svg" alt="WhatsApp" width="38" height="38" />
       </a>
       <a href="https://www.linkedin.com/company/magpie-arts/?viewAsMember=true" target="_blank" aria-label="LinkedIn">
@@ -820,8 +809,12 @@
     </nav>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
-    // Product data - fetched from GitHub
+    const SUPABASE_URL = "https://rxtukfjjeruospodnkdz.supabase.co";
+    const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ4dHVrZmpqZXJ1b3Nwb2Rua2R6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTc0ODc0NTQsImV4cCI6MjA3MzA2MzQ1NH0.-sgX4XjHiamnzyqDdlmBlrPgaPMgX8GbzdB1c2rnSc0";
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
     let products = [];
     let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
     const productsGrid = document.getElementById('productsGrid');
@@ -830,7 +823,6 @@
     const wishlistLink = document.getElementById('wishlist-link');
     let currentCategory = 'All';
 
-    // Rating Functions - Using localStorage
     function getRatingKey(product) {
       return "review_" + (product.title || "").replace(/\s+/g, "_");
     }
@@ -847,27 +839,12 @@
       return { avg: sum / reviews.length, count: reviews.length };
     }
 
-    function renderStaticRating(container, avg, count) {
-      container.innerHTML = `
-        <div class="rating-stars-row">
-          ${Array.from({length: 5}, (_, i) =>
-            `<span style="color:${i < Math.round(avg) ? "#ffbc0a":"#bbb"};font-size:1.22rem;margin:0 2px;">★</span>`
-          ).join('')}
-        </div>
-        <div class="rating-review-row">
-          ${count > 0 ? `(${count} review${count > 1 ? "s" : ""})` : ""}
-        </div>
-      `;
-    }
-
-    // Fetch products from GitHub
     async function loadProductsFromGitHub() {
       try {
         productsGrid.innerHTML = '<div class="loading-indicator">Loading products...</div>';
         const response = await fetch('https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/products.json?v=' + Date.now());
         if (!response.ok) throw new Error('Could not fetch products.json');
         products = await response.json();
-        console.log('Loaded products:', products);
         renderProducts();
       } catch (error) {
         console.error('Error loading products:', error);
@@ -879,7 +856,6 @@
       }
     }
 
-    // Render products to the grid
     function renderProducts() {
       productsGrid.innerHTML = '';
       
@@ -890,11 +866,10 @@
       
       let filteredProducts;
       if (currentCategory === 'All') {
-        // Custom Kit (isCustomKit==true) comes first, then other products
         let customKitProduct = products.find(p => p.isCustomKit);
         let notCustomKit = products.filter(p => !p.isCustomKit);
         filteredProducts = [];
-        if(customKitProduct) filteredProducts.push(customKitProduct);
+        if (customKitProduct) filteredProducts.push(customKitProduct);
         filteredProducts = filteredProducts.concat(notCustomKit);
       } else {
         filteredProducts = products.filter(p => p.category === currentCategory);
@@ -905,13 +880,12 @@
         return;
       }
       
-      filteredProducts.forEach((prod, idx) => {
+      filteredProducts.forEach((prod) => {
         const originalIndex = products.findIndex(p => p === prod);
         const card = document.createElement('div');
         card.className = 'product-card';
         card.onclick = () => openProductPage(originalIndex);
         
-        // Get rating for this product from localStorage
         const { avg, count } = getAverageRating(prod);
         
         card.innerHTML = `
@@ -1011,7 +985,6 @@
       });
     }
 
-    // Side menu functionality
     const sideMenu = document.getElementById('sideMenu');
     const menuOverlay = document.getElementById('menuOverlay');
 
@@ -1037,7 +1010,6 @@
       });
     }
 
-    // Event listeners
     menuOverlay.addEventListener('click', closeMenu);
 
     document.addEventListener('click', function (event) {
@@ -1060,7 +1032,7 @@
     const ordersResult = document.getElementById('ordersResult');
 
     function validateInputs() {
-      const phoneValid = phoneInput.value.trim().length === 10 && /^[0-9]{10}$/.test(phoneInput.value.trim());
+      const phoneValid = /^[0-9]{10}$/.test(phoneInput.value.trim());
       const cityValid = cityInput.value.trim().length > 0;
       fetchOrdersBtn.disabled = !(phoneValid && cityValid);
     }
@@ -1090,25 +1062,81 @@
     fetchOrdersBtn.addEventListener('click', async () => {
       const phone = phoneInput.value.trim();
       const city = cityInput.value.trim();
-      
+
       if (!phone || !city) return;
-      
-      console.log("Fetching orders for phone:", phone, "city:", city);
+
+      fetchOrdersBtn.disabled = true;
+      fetchOrdersBtn.textContent = "Searching...";
       ordersResult.innerHTML = '<div style="text-align:center; padding:20px; color:#666;">Loading orders...</div>';
-      
-      // For now, show a message that order lookup requires backend integration
-      // You can replace this with actual Supabase integration when ready
-      ordersResult.innerHTML = `
-        <div class="no-orders-message">
-          <p>Order lookup is currently being set up.</p>
-          <p style="font-size:0.9rem; color:#888; margin-top:10px;">Please contact us at <a href="mailto:magpieartsinfo@gmail.com" style="color:#3c59ff;">magpieartsinfo@gmail.com</a> or call +91-8128136985 to check your order status.</p>
-        </div>
-      `;
+
+      try {
+        const { data: orders, error } = await supabaseClient
+          .from('orders')
+          .select('id, customer_name, last_name, city, total_amount, product_list, status, created_at')
+          .eq('phone', phone)
+          .ilike('city', city)
+          .order('id', { ascending: false });
+
+        if (error) {
+          ordersResult.innerHTML = `<div class="no-orders-message" style="color:#e84265;">Could not fetch orders: ${error.message}</div>`;
+          return;
+        }
+
+        if (!orders || orders.length === 0) {
+          ordersResult.innerHTML = `<div class="no-orders-message">No orders found for phone ${phone} in ${city}.</div>`;
+          return;
+        }
+
+        ordersResult.innerHTML = '';
+        orders.forEach(order => {
+          let parsedProducts = [];
+          try {
+            parsedProducts = typeof order.product_list === 'string'
+              ? JSON.parse(order.product_list)
+              : (order.product_list || []);
+          } catch (e) {
+            parsedProducts = [];
+          }
+
+          const itemsHtml = Array.isArray(parsedProducts) && parsedProducts.length
+            ? parsedProducts.map(item => `
+                <div class="product-item">
+                  <strong>${item.title || 'Kit'}</strong>
+                  <div class="product-details">
+                    ${item.size ? `Size: ${item.size}` : ''}
+                    ${item.palette ? ` • Palette: ${item.palette}` : ''}
+                    ${item.quantity ? ` • Qty: ${item.quantity}` : ''}
+                  </div>
+                </div>
+              `).join('')
+            : '<div class="product-details">Order details unavailable</div>';
+
+          const fullName = [order.customer_name, order.last_name].filter(Boolean).join(' ') || 'Customer';
+          const amountNum = Number(order.total_amount) || 0;
+
+          ordersResult.insertAdjacentHTML('beforeend', `
+            <div class="order-item">
+              <div class="order-id">Order #${order.id}</div>
+              <div class="order-detail"><strong>Name:</strong> ${fullName}</div>
+              <div class="order-detail"><strong>City:</strong> ${order.city || city}</div>
+              <div class="order-detail"><strong>Total:</strong> ₹${amountNum.toLocaleString('en-IN')}</div>
+              <div class="order-detail"><strong>Status:</strong> <span class="order-status">${order.status || 'pending'}</span></div>
+              <div class="order-products">
+                <div class="order-products-title">Items:</div>
+                ${itemsHtml}
+              </div>
+            </div>
+          `);
+        });
+      } catch (err) {
+        ordersResult.innerHTML = `<div class="no-orders-message" style="color:#e84265;">Unexpected error: ${err.message}</div>`;
+      } finally {
+        fetchOrdersBtn.textContent = "Search Orders";
+        validateInputs();
+      }
     });
 
-    // Initialize the page
     document.addEventListener('DOMContentLoaded', () => {
-      // Set up navigation based on URL hash
       const hash = window.location.hash.substring(1).toLowerCase();
       const categoryMap = {
         'paint': { nav: 'Paint By Number Kit', cat: 'All' },
@@ -1119,7 +1147,6 @@
       
       const selection = categoryMap[hash] || { nav: 'Paint By Number Kit', cat: 'All' };
       
-      // Highlight nav
       document.querySelectorAll('nav a').forEach(link => {
         if (link.textContent.trim().toLowerCase() === selection.nav.toLowerCase()) {
           link.classList.add('active');
@@ -1128,11 +1155,9 @@
         }
       });
       
-      // Fetch and render products from GitHub
       currentCategory = selection.cat;
       loadProductsFromGitHub();
     });
   </script>
 </body>
 </html>
-
