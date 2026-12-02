@@ -338,8 +338,10 @@
         photoBase64 = await fileToBase64(orderData.photoFile);
       }
 
-      const { data: order, error: orderError } = await supabaseClient
-        .from("orders")
+      const orderId = "ORD-" + Date.now();
+
+      const { error: orderError } = await supabase
+        .from('orders')
         .insert([
           {
             customer_name: orderData.customerName,
@@ -355,13 +357,12 @@
             product_list: JSON.stringify(orderData.productList),
             comments: orderData.comments,
             photo_url: photoBase64,
-            status: "pending"
+            status: 'pending',
           }
-        ])
-        .select();
+        ]);
 
       if (orderError) throw orderError;
-      return order?.[0]?.id ?? null;
+      return orderId;
     }
 
     function showError(message) {
