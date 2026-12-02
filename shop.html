@@ -1072,7 +1072,7 @@
       try {
         const { data: orders, error } = await supabaseClient
           .from('orders')
-          .select('id, customer_name, last_name, city, total_amount, product_list, status, created_at')
+          .select('id, customer_name, last_name, city, total_amount, product_list, status')
           .eq('phone', phone)
           .ilike('city', city)
           .order('id', { ascending: false });
