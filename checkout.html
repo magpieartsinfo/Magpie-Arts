@@ -340,8 +340,8 @@
 
       const orderId = "ORD-" + Date.now();
 
-      const { error: orderError } = await supabase
-        .from('orders')
+      const { error: orderError } = await supabaseClient
+        .from("orders")
         .insert([
           {
             customer_name: orderData.customerName,
@@ -357,7 +357,7 @@
             product_list: JSON.stringify(orderData.productList),
             comments: orderData.comments,
             photo_url: photoBase64,
-            status: 'pending',
+            status: "pending"
           }
         ]);
 
@@ -452,9 +452,7 @@
         const orderId = await saveOrderToSupabase(orderData);
         sessionStorage.removeItem("directOrder");
         localStorage.removeItem("magpieCart");
-        if (orderId !== null) {
-          sessionStorage.setItem("paymentOrderId", String(orderId));
-        }
+        sessionStorage.setItem("paymentOrderId", String(orderId));
         sessionStorage.setItem("paymentAmount", totalAmount.toFixed(2));
         window.location.href = "payment.html";
       } catch (error) {
