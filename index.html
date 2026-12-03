@@ -225,11 +225,11 @@
       }
     }
 
-    /* Portrait-friendly video banner on both mobile and PC */
+    /* Continuous seamless portrait video strip */
     .banner-box.video-banner {
       width: 100%;
       max-width: 100%;
-      height: 300px;
+      height: 320px;
       margin: 0 auto 2rem auto;
       border-radius: 16px;
       box-shadow: 0 8px 30px #669cdf19;
@@ -244,10 +244,9 @@
       width: max-content;
       height: 100%;
       margin: 0;
-      padding: 6px 10px;
-      gap: 12px;
-      align-items: center;
-      animation: scrollVideos 24s linear infinite;
+      padding: 8px 0;
+      gap: 0;
+      animation: scrollVideosSeamless 22s linear infinite;
     }
 
     .carousel-wrapper.video-carousel:hover {
@@ -255,35 +254,44 @@
       cursor: grab;
     }
 
-    .video-carousel .carousel-slide {
+    .video-track {
+      display: flex;
+      height: 100%;
+      flex-shrink: 0;
+      gap: 12px;
+      padding-right: 12px;
+    }
+
+    .video-track .carousel-slide {
       flex: 0 0 auto;
       width: auto;
       height: 100%;
+      aspect-ratio: 9 / 16;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #e3efff;
-      border-radius: 12px;
+      background: #0d1526;
+      border-radius: 14px;
       overflow: hidden;
+      box-shadow: 0 4px 16px rgba(23, 65, 151, 0.14);
     }
 
-    .carousel-slide video {
-      width: auto;
+    .video-track .carousel-slide video {
+      width: 100%;
       height: 100%;
-      max-width: none;
-      object-fit: contain;
-      border-radius: 12px;
+      object-fit: cover;
+      border-radius: 14px;
       margin: 0;
       padding: 0;
       display: block;
     }
 
-    @keyframes scrollVideos {
+    @keyframes scrollVideosSeamless {
       0% {
-        transform: translateX(0);
+        transform: translate3d(0, 0, 0);
       }
       100% {
-        transform: translateX(-50%);
+        transform: translate3d(-50%, 0, 0);
       }
     }
 
@@ -661,7 +669,7 @@
       .banner-box.video-banner {
         width: 1200px;
         max-width: 95vw;
-        height: 420px;
+        height: 540px;
         margin: 0 auto 3rem auto;
         border-radius: 32px;
         border: 7px solid #d8f1ff;
@@ -669,10 +677,6 @@
 
       .carousel-slide img {
         border-radius: 25px;
-      }
-
-      .carousel-slide video {
-        border-radius: 20px;
       }
 
       .intro {
@@ -747,7 +751,7 @@
       }
 
       .banner-box.video-banner {
-        height: 260px;
+        height: 270px;
         margin-bottom: 1.5rem;
       }
 
@@ -830,29 +834,58 @@
   </div>
   <div class="banner-box video-banner" aria-label="Secondary video banner carousel">
     <div class="carousel-wrapper video-carousel">
-      <div class="carousel-slide">
-        <video autoplay muted loop playsinline>
-          <source src="https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/video/banner-video1.mp4" type="video/mp4" />
-          Your browser does not support the video tag.
-        </video>
+      <div class="video-track">
+        <div class="carousel-slide">
+          <video autoplay muted loop playsinline>
+            <source src="https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/video/banner-video1.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        </div>
+        <div class="carousel-slide">
+          <video autoplay muted loop playsinline>
+            <source src="https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/video/banner-video2.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        </div>
+        <div class="carousel-slide">
+          <video autoplay muted loop playsinline>
+            <source src="https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/video/banner-video1.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        </div>
+        <div class="carousel-slide">
+          <video autoplay muted loop playsinline>
+            <source src="https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/video/banner-video2.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        </div>
       </div>
-      <div class="carousel-slide">
-        <video autoplay muted loop playsinline>
-          <source src="https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/video/banner-video2.mp4" type="video/mp4" />
-          Your browser does not support the video tag.
-        </video>
-      </div>
-      <div class="carousel-slide">
-        <video autoplay muted loop playsinline>
-          <source src="https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/video/banner-video1.mp4" type="video/mp4" />
-          Your browser does not support the video tag.
-        </video>
-      </div>
-      <div class="carousel-slide">
-        <video autoplay muted loop playsinline>
-          <source src="https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/video/banner-video2.mp4" type="video/mp4" />
-          Your browser does not support the video tag.
-        </video>
+
+      <div class="video-track" aria-hidden="true">
+        <div class="carousel-slide">
+          <video autoplay muted loop playsinline>
+            <source src="https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/video/banner-video1.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        </div>
+        <div class="carousel-slide">
+          <video autoplay muted loop playsinline>
+            <source src="https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/video/banner-video2.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        </div>
+        <div class="carousel-slide">
+          <video autoplay muted loop playsinline>
+            <source src="https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/video/banner-video1.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        </div>
+        <div class="carousel-slide">
+          <video autoplay muted loop playsinline>
+            <source src="https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/video/banner-video2.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        </div>
       </div>
     </div>
   </div>
