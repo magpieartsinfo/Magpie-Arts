@@ -19,7 +19,7 @@
     * {
       box-sizing: border-box;
     }
-    
+
     body {
       background: #f3faff;
       color: #222;
@@ -28,7 +28,7 @@
       font-family: 'Candara', Arial, sans-serif;
       overflow-x: hidden;
     }
-    
+
     .header-bar {
       position: relative;
       background: linear-gradient(90deg, #b4d9f6 0%, #eaeefe 50%, #97d2f7 100%);
@@ -42,7 +42,7 @@
       box-shadow: 0 8px 44px rgba(25, 43, 101, 0.16);
       user-select: none;
     }
-    
+
     .header-logo {
       position: absolute;
       left: 15px;
@@ -61,13 +61,13 @@
       align-items: center;
       justify-content: center;
     }
-    
-    .header-logo img { 
-      width: 100%; 
-      height: auto; 
-      display: block; 
+
+    .header-logo img {
+      width: 100%;
+      height: auto;
+      display: block;
     }
-    
+
     .brand-title-image {
       display: flex;
       margin: 0 auto;
@@ -80,7 +80,7 @@
       z-index: 5;
       user-select: none;
     }
-    
+
     .brand-title-image img {
       width: 100%;
       height: auto;
@@ -91,49 +91,53 @@
       background: none;
       filter: drop-shadow(0 2px 4px rgba(32,32,70,0.13));
     }
-    
+
     .menu-icon {
-  position: absolute;
-  right: 20px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 40px;
-  height: 40px;
-  cursor: pointer;
-  z-index: 12;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 7px;
-  user-select: none;
-  filter: drop-shadow(0 2px 8px rgba(50, 80, 150, 0.3));
-  transition: filter 0.3s;
-}
-.menu-icon:hover {
-  filter: drop-shadow(0 4px 12px rgba(50, 80, 150, 0.4));
-}
-.menu-icon img {
-  width: 40px;
-  height: 40px;
-  display: block;
-  user-select: none;
-}
- nav.main-menu a.highlighted-menu-item {
-  background: linear-gradient(90deg, #FF0D8E, #941AFF);
-  color: white;
-  font-weight: 900;
-  padding: 9px 18px;
-  box-shadow: 0 5px 15px rgba(40, 91, 232, 0.4);
-  border-radius: 14px;
-  transition: background 0.3s ease, color 0.3s ease;
-}
-nav.main-menu a.highlighted-menu-item:hover,
-nav.main-menu a.highlighted-menu-item:focus {
-  background: linear-gradient(180deg, #ff7d00, #ffffff, #0cda00);
-  color: #0012ff;
-  box-shadow: 0 8px 24px rgba(40, 91, 232, 0.6);
-}
-   
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      z-index: 12;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px;
+      user-select: none;
+      filter: drop-shadow(0 2px 8px rgba(50, 80, 150, 0.3));
+      transition: filter 0.3s;
+    }
+
+    .menu-icon:hover {
+      filter: drop-shadow(0 4px 12px rgba(50, 80, 150, 0.4));
+    }
+
+    .menu-icon img {
+      width: 40px;
+      height: 40px;
+      display: block;
+      user-select: none;
+    }
+
+    nav.main-menu a.highlighted-menu-item {
+      background: linear-gradient(90deg, #FF0D8E, #941AFF);
+      color: white;
+      font-weight: 900;
+      padding: 9px 18px;
+      box-shadow: 0 5px 15px rgba(40, 91, 232, 0.4);
+      border-radius: 14px;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    nav.main-menu a.highlighted-menu-item:hover,
+    nav.main-menu a.highlighted-menu-item:focus {
+      background: linear-gradient(180deg, #ff7d00, #ffffff, #0cda00);
+      color: #0012ff;
+      box-shadow: 0 8px 24px rgba(40, 91, 232, 0.6);
+    }
+
     nav.main-menu {
       margin: 15px auto 30px auto;
       font-family: Arial, sans-serif;
@@ -144,7 +148,7 @@ nav.main-menu a.highlighted-menu-item:focus {
       flex-wrap: wrap;
       padding: 0 10px;
     }
-    
+
     nav.main-menu a {
       font-weight: 700;
       font-size: 1rem;
@@ -158,14 +162,14 @@ nav.main-menu a.highlighted-menu-item:focus {
       cursor: pointer;
       white-space: nowrap;
     }
-    
+
     nav.main-menu a.active,
     nav.main-menu a:hover {
       background: #b6d8fe;
       color: #1740ae;
       box-shadow: 0 2.5px 11px #badafdcc;
     }
-    
+
     .banner-box {
       width: 100%;
       max-width: 100%;
@@ -178,7 +182,7 @@ nav.main-menu a.highlighted-menu-item:focus {
       overflow: hidden;
       position: relative;
     }
-    
+
     .carousel-wrapper {
       display: flex;
       width: 400%;
@@ -188,93 +192,106 @@ nav.main-menu a.highlighted-menu-item:focus {
       gap: 0;
       animation: scrollBanner 20s linear infinite;
     }
-    
+
     .carousel-wrapper:hover {
       animation-play-state: paused;
       cursor: grab;
     }
-    
+
     .carousel-slide {
       flex: 0 0 25%;
       height: 100%;
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
-    
-    .carousel-slide img,
-    .carousel-slide video {
+
+    .carousel-slide img {
       height: 100%;
-      width: auto;
+      width: 100%;
       object-fit: cover;
       border-radius: 12px;
       margin: 0;
       padding: 0;
       display: block;
     }
-    
+
     @keyframes scrollBanner {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-.banner-box.video-banner {
-  width: 100%;
-  max-width: 100%;
-  height: 300px; /* adjust height as needed */
-  margin: 0 auto 2rem auto;
-  border-radius: 16px;
-  box-shadow: 0 8px 30px #669cdf19;
-  border: 5px solid #d8f1ff;
-  background: #fafdff;
-  overflow: hidden;
-  position: relative;
-}
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
 
-.carousel-wrapper.video-carousel {
-  display: flex;
-  width: calc(100% * 2); /* if duplicating video slides */
-  height: 100%;
-  margin: 0;
-  padding: 0;
-  gap: 10px;
-  animation: scrollVideos 20s linear infinite;
-}
+    /* Portrait-friendly video banner on both mobile and PC */
+    .banner-box.video-banner {
+      width: 100%;
+      max-width: 100%;
+      height: 300px;
+      margin: 0 auto 2rem auto;
+      border-radius: 16px;
+      box-shadow: 0 8px 30px #669cdf19;
+      border: 5px solid #d8f1ff;
+      background: #eef6ff;
+      overflow: hidden;
+      position: relative;
+    }
 
-.carousel-wrapper.video-carousel:hover {
-  animation-play-state: paused;
-  cursor: grab;
-}
+    .carousel-wrapper.video-carousel {
+      display: flex;
+      width: max-content;
+      height: 100%;
+      margin: 0;
+      padding: 6px 10px;
+      gap: 12px;
+      align-items: center;
+      animation: scrollVideos 24s linear infinite;
+    }
 
-.carousel-slide video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 12px;
-  margin: 0;
-  padding: 0;
-  display: block;
-}
+    .carousel-wrapper.video-carousel:hover {
+      animation-play-state: paused;
+      cursor: grab;
+    }
 
-/* Keyframes for continuous left scroll */
-@keyframes scrollVideos {
-  0% {
-    transform: translateX(0);
- 
-  }
-  100% {
-    transform: translateX(-50%); /* scroll half width for duplicated slides */
-  }
-}
+    .video-carousel .carousel-slide {
+      flex: 0 0 auto;
+      width: auto;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #e3efff;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .carousel-slide video {
+      width: auto;
+      height: 100%;
+      max-width: none;
+      object-fit: contain;
+      border-radius: 12px;
+      margin: 0;
+      padding: 0;
+      display: block;
+    }
+
+    @keyframes scrollVideos {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
 
     .intro {
-      max-width: 90%; 
+      max-width: 90%;
       margin: 0 auto;
       font-size: 1rem;
-      color: #500299; 
+      color: #500299;
       text-align: center;
       background: #fafdff;
       padding: 1rem;
@@ -282,26 +299,24 @@ nav.main-menu a.highlighted-menu-item:focus {
       box-shadow: 0 0 20px #cbe8fa57;
       user-select: none;
     }
-    
-.intro h1 {
-  max-width: 90%; 
-  margin: 0 auto;
-  font-size: 1.3rem;
-  color: #270185;
-  color: #28017d;                  /* Deep rich navy, adjust as needed */
-  margin: 20px 0 12px 0;
-  text-align: center;
-  letter-spacing: -1px;
-}
 
-.intro h2 {
-  font-family: 'Montserrat', Arial, sans-serif;
-  font-size: 0.9rem;              /* Slightly larger than normal text */
-  font-weight: 200;
-  color: #210f35;                  /* A bit lighter navy or adjust to match image */
-  margin: 18px 0 10px 0;
-  text-align: center;
-}
+    .intro h1 {
+      max-width: 90%;
+      margin: 20px auto 12px auto;
+      font-size: 1.3rem;
+      color: #28017d;
+      text-align: center;
+      letter-spacing: -1px;
+    }
+
+    .intro h2 {
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 0.9rem;
+      font-weight: 200;
+      color: #210f35;
+      margin: 18px 0 10px 0;
+      text-align: center;
+    }
 
     .highlight-red {
       display: block;
@@ -309,70 +324,79 @@ nav.main-menu a.highlighted-menu-item:focus {
       font-weight: 700;
       color: #d50738;
     }
-    
+
     .footer-contact {
-  background: #172a59;
-  color: #dde6f0;
-  padding: 30px 15px 20px;
-  text-align: center;
-  font-family: Arial, sans-serif;
-  user-select: none;
-  margin-top: 40px;
-  border-radius: 20px 20px 0 0;
-  width: 100%;
-  max-width: 100vw;
-}
-.contact-info {
-  max-width: 100%;
-  margin: 0 auto 20px auto;
-}
-.contact-info p {
-  margin: 8px 0;
-  font-size: 1rem;
-  color: #dde6f0;
-  line-height: 1.5;
-}
-.contact-info strong {
-  font-size: 1.1rem;
-  color: #fff;
-}
-.contact-info a {
-  color: #fff !important;
-  text-decoration: underline;
-}
-.social-icons {
-  display: flex;
-  justify-content: center;
-  gap: 20px;
-  margin-top: 20px;
-  flex-wrap: wrap;
-}
-.social-icons a {
-  display: inline-block;
-  padding: 0;
-  margin: 0 4px;
-  transition: transform 0.18s ease;
-  text-decoration: none;
-}
-.social-icons a:hover {
-  transform: scale(1.12);
-}
-.social-icons img {
-  width: 38px;
-  height: 38px;
-  object-fit: contain;
-  border-radius: 12px;
-  display: inline-block;
-  vertical-align: middle;
-  box-shadow: 0 2px 8px rgba(35, 77, 211, 0.3);
-  background: #fff;
-  padding: 4px;
-  transition: box-shadow 0.22s ease;
-}
-.social-icons a:hover img {
-  box-shadow: 0 4px 16px rgba(35, 77, 211, 0.45);
-}
-    
+      background: #172a59;
+      color: #dde6f0;
+      padding: 30px 15px 20px;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      user-select: none;
+      margin-top: 40px;
+      border-radius: 20px 20px 0 0;
+      width: 100%;
+      max-width: 100vw;
+    }
+
+    .contact-info {
+      max-width: 100%;
+      margin: 0 auto 20px auto;
+    }
+
+    .contact-info p {
+      margin: 8px 0;
+      font-size: 1rem;
+      color: #dde6f0;
+      line-height: 1.5;
+    }
+
+    .contact-info strong {
+      font-size: 1.1rem;
+      color: #fff;
+    }
+
+    .contact-info a {
+      color: #fff !important;
+      text-decoration: underline;
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .social-icons a {
+      display: inline-block;
+      padding: 0;
+      margin: 0 4px;
+      transition: transform 0.18s ease;
+      text-decoration: none;
+    }
+
+    .social-icons a:hover {
+      transform: scale(1.12);
+    }
+
+    .social-icons img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      border-radius: 12px;
+      display: inline-block;
+      vertical-align: middle;
+      box-shadow: 0 2px 8px rgba(35, 77, 211, 0.3);
+      background: #fff;
+      padding: 4px;
+      transition: box-shadow 0.22s ease;
+    }
+
+    .social-icons a:hover img {
+      box-shadow: 0 4px 16px rgba(35, 77, 211, 0.45);
+    }
+
     /* SIDE MENU */
     #sideMenu {
       position: fixed;
@@ -391,22 +415,22 @@ nav.main-menu a.highlighted-menu-item:focus {
       flex-direction: column;
       user-select: none;
     }
-    
+
     #sideMenu.open {
       right: 0;
     }
-    
+
     #sideMenu ul {
       list-style: none;
       padding: 0;
       margin: 0;
       flex-grow: 1;
     }
-    
+
     #sideMenu ul li {
       margin-bottom: 15px;
     }
-    
+
     #sideMenu ul li a {
       text-decoration: none;
       font-weight: 700;
@@ -418,13 +442,13 @@ nav.main-menu a.highlighted-menu-item:focus {
       transition: background-color 0.25s ease, color 0.25s ease;
       cursor: pointer;
     }
-    
+
     #sideMenu ul li a:hover,
     #sideMenu ul li a.active {
       background-color: #497cfb;
       color: white;
     }
-    
+
     #sideMenu footer {
       font-size: 0.8rem;
       color: #496491;
@@ -433,7 +457,7 @@ nav.main-menu a.highlighted-menu-item:focus {
       text-align: center;
       user-select: none;
     }
-    
+
     #menuOverlay {
       position: fixed;
       top: 0;
@@ -446,41 +470,39 @@ nav.main-menu a.highlighted-menu-item:focus {
       transition: opacity 0.3s ease;
       z-index: 1999;
     }
-    
+
     #menuOverlay.visible {
       opacity: 1;
       visibility: visible;
     }
-    
-    
-    
+
     /* Order Lookup Modal */
     #orderLookupModal {
-      position: fixed; 
-      top: 0; 
-      left: 0; 
-      width: 100vw; 
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
       height: 100vh;
-      display: flex; 
-      justify-content: center; 
+      display: flex;
+      justify-content: center;
       align-items: center;
       z-index: 3000;
     }
-    
+
     #orderLookupModal[hidden] {
       display: none;
     }
-    
+
     .modal-bg {
-      position: fixed; 
-      top: 0; 
-      left: 0; 
-      width: 100%; 
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
       height: 100%;
       background-color: rgba(0,0,0,0.4);
       backdrop-filter: blur(3px);
     }
-    
+
     .modal-content {
       position: relative;
       background: white;
@@ -494,10 +516,10 @@ nav.main-menu a.highlighted-menu-item:focus {
       user-select: none;
       margin: 0 15px;
     }
-    
+
     #closeOrderLookup {
-      position: absolute; 
-      top: 10px; 
+      position: absolute;
+      top: 10px;
       right: 10px;
       background: transparent;
       border: none;
@@ -506,7 +528,7 @@ nav.main-menu a.highlighted-menu-item:focus {
       cursor: pointer;
       color: #1852dd;
     }
-    
+
     #fetchOrdersBtn {
       background: #1852dd;
       border: none;
@@ -519,55 +541,55 @@ nav.main-menu a.highlighted-menu-item:focus {
       width: 100%;
       user-select: none;
     }
-    
+
     #fetchOrdersBtn:disabled {
       background: #a3c2ff;
       cursor: not-allowed;
     }
-    
+
     #ordersResult {
       margin-top: 20px;
       max-height: 320px;
       overflow-y: auto;
       font-size: 0.9rem;
     }
-    
+
     .order-item {
       border-bottom: 1px solid #cee1ff;
       padding: 8px 0;
     }
-    
+
     .order-item:last-child {
       border-bottom: none;
     }
-    
+
     .order-id {
       font-weight: 700;
       color: #174197;
       margin-bottom: 4px;
     }
-    
+
     .order-status {
       color: orange;
       font-weight: 700;
       margin-bottom: 8px;
     }
-    
+
     .order-product {
       margin-left: 10px;
     }
-    
+
     .modal-content p {
       margin-bottom: 12px;
       font-weight: 600;
       font-size: 1rem;
       color: #1b2e57;
     }
-    
+
     .input-group {
       margin-bottom: 16px;
     }
-    
+
     .input-group input {
       width: 100%;
       padding: 12px 14px;
@@ -578,10 +600,11 @@ nav.main-menu a.highlighted-menu-item:focus {
       transition: border-color 0.3s ease;
       box-sizing: border-box;
     }
-    
+
     .input-group input:focus {
       border-color: #3460f0;
     }
+
     /* Responsive adjustments */
     @media (min-width: 768px) {
       .header-bar {
@@ -590,42 +613,42 @@ nav.main-menu a.highlighted-menu-item:focus {
         margin: 0 20px 20px;
         padding: 0 20px 10px;
       }
-      
+
       .header-logo {
         left: 24px;
         width: 110px;
         height: 110px;
         padding: 7px 12px;
       }
-      
+
       .brand-title-image {
         max-width: 460px;
         min-width: 420px;
         width: 220px;
       }
-      
-      
-  .menu-icon {
-    width: 40px;
-    height: 40px;
-    right: 15px;
-    padding: 5px;
-  }
-  .menu-icon img {
-    width: 40px;
-    height: 40px;
-  }
-      
+
+      .menu-icon {
+        width: 40px;
+        height: 40px;
+        right: 15px;
+        padding: 5px;
+      }
+
+      .menu-icon img {
+        width: 40px;
+        height: 40px;
+      }
+
       nav.main-menu {
         margin: 24px auto 44px auto;
         gap: 38px;
       }
-      
+
       nav.main-menu a {
         font-size: 1.22rem;
         padding: 7px 18px;
       }
-      
+
       .banner-box {
         width: 1200px;
         max-width: 95vw;
@@ -634,101 +657,124 @@ nav.main-menu a.highlighted-menu-item:focus {
         border-radius: 32px;
         border: 7px solid #d8f1ff;
       }
-      
-      .carousel-slide img,
-      .carousel-slide video {
+
+      .banner-box.video-banner {
+        width: 1200px;
+        max-width: 95vw;
+        height: 420px;
+        margin: 0 auto 3rem auto;
+        border-radius: 32px;
+        border: 7px solid #d8f1ff;
+      }
+
+      .carousel-slide img {
         border-radius: 25px;
       }
-      
+
+      .carousel-slide video {
+        border-radius: 20px;
+      }
+
       .intro {
         max-width: 630px;
         font-size: 1.15rem;
         padding: 1rem 2rem;
       }
-      
-      /* Responsive adjustments */
-@media (min-width: 768px) {
-  .footer-contact {
-    padding: 36px 20px 28px;
-    margin-top: 50px;
-    border-radius: 30px 30px 0 0;
-  }
-  .contact-info p {
-    font-size: 1.05rem;
-  }
-  .social-icons {
-    gap: 25px;
-    margin-top: 25px;
-  }
-  .social-icons img {
-    width: 40px;
-    height: 40px;
-  }
-}
-       @media (max-width: 480px) {
+
+      .footer-contact {
+        padding: 36px 20px 28px;
+        margin-top: 50px;
+        border-radius: 30px 30px 0 0;
+      }
+
+      .contact-info p {
+        font-size: 1.05rem;
+      }
+
+      .social-icons {
+        gap: 25px;
+        margin-top: 25px;
+      }
+
+      .social-icons img {
+        width: 40px;
+        height: 40px;
+      }
+    }
+
+    @media (max-width: 480px) {
       .header-bar {
         min-height: 100px;
         padding: 10px;
       }
-      
+
       .header-logo {
         width: 60px;
         height: 60px;
         left: 10px;
       }
-      
+
       .brand-title-image {
         width: 50%;
         max-width: 180px;
       }
-      
-       .menu-icon {
-    width: 40px;
-    height: 40px;
-    right: 15px;
-    padding: 5px;
-  }
-  .menu-icon img {
-    width: 40px;
-    height: 40px;
-  }
-      
+
+      .menu-icon {
+        width: 40px;
+        height: 40px;
+        right: 15px;
+        padding: 5px;
+      }
+
+      .menu-icon img {
+        width: 40px;
+        height: 40px;
+      }
+
       nav.main-menu {
         gap: 8px;
         margin: 10px auto 20px auto;
       }
-      
+
       nav.main-menu a {
         font-size: 0.9rem;
         padding: 5px 10px;
       }
-      
+
       .banner-box {
         height: 160px;
         margin-bottom: 1.5rem;
       }
-      
+
+      .banner-box.video-banner {
+        height: 260px;
+        margin-bottom: 1.5rem;
+      }
+
       .intro {
         font-size: 0.9rem;
         padding: 0.8rem;
       }
-      
+
       .footer-contact {
-    padding: 20px 10px 15px;
-    margin-top: 30px;
-    border-radius: 15px 15px 0 0;
-  }
-  .contact-info p {
-    font-size: 0.9rem;
-  }
-  .social-icons {
-    gap: 15px;
-  }
-  .social-icons img {
-    width: 32px;
-    height: 32px;
-  }
-}
+        padding: 20px 10px 15px;
+        margin-top: 30px;
+        border-radius: 15px 15px 0 0;
+      }
+
+      .contact-info p {
+        font-size: 0.9rem;
+      }
+
+      .social-icons {
+        gap: 15px;
+      }
+
+      .social-icons img {
+        width: 32px;
+        height: 32px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -754,8 +800,8 @@ nav.main-menu a.highlighted-menu-item:focus {
       <img src="https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/images/MAGPIE-ARTS-TITLE.png" alt="" />
     </div>
     <span class="menu-icon" role="button" aria-label="Toggle menu" tabindex="0" title="Menu">
-  <img src="https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/refs/heads/main/SVG/menu%20icon.svg" alt="Menu" />
-</span>
+      <img src="https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/refs/heads/main/SVG/menu%20icon.svg" alt="Menu" />
+    </span>
   </header>
   <nav class="main-menu" aria-label="Main navigation">
     <a href="https://magpieartsinfo.github.io/Magpie-Arts/index.html" class="active">Home</a>
@@ -768,271 +814,267 @@ nav.main-menu a.highlighted-menu-item:focus {
       <div class="carousel-slide">
         <img src="https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/images/banner1.png" alt="Banner Image 1" />
       </div>
-      
+
       <div class="carousel-slide">
         <img src="https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/images/banner2.png" alt="Banner Image 2" />
       </div>
-      
+
       <div class="carousel-slide">
         <img src="https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/images/banner1.png" alt="Banner Image 1" />
       </div>
-      
+
       <div class="carousel-slide">
         <img src="https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/images/banner2.png" alt="Banner Image 2" />
       </div>
-        
-      
     </div>
   </div>
-<div class="banner-box video-banner" aria-label="Secondary video banner carousel">
-  <div class="carousel-wrapper video-carousel">
-  
-    <div class="carousel-slide">
-      <video autoplay muted loop playsinline>
-        <source src="https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/video/banner-video1.mp4" type="video/mp4" />
-        Your browser does not support the video tag.
-      </video>
+  <div class="banner-box video-banner" aria-label="Secondary video banner carousel">
+    <div class="carousel-wrapper video-carousel">
+      <div class="carousel-slide">
+        <video autoplay muted loop playsinline>
+          <source src="https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/video/banner-video1.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+      </div>
+      <div class="carousel-slide">
+        <video autoplay muted loop playsinline>
+          <source src="https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/video/banner-video2.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+      </div>
+      <div class="carousel-slide">
+        <video autoplay muted loop playsinline>
+          <source src="https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/video/banner-video1.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+      </div>
+      <div class="carousel-slide">
+        <video autoplay muted loop playsinline>
+          <source src="https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/video/banner-video2.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+      </div>
     </div>
-    <div class="carousel-slide">
-      <video autoplay muted loop playsinline>
-        <source src="https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/video/banner-video2.mp4" type="video/mp4" />
-        Your browser does not support the video tag.
-      </video>
-    </div>
-    <div class="carousel-slide">
-      <video autoplay muted loop playsinline>
-        <source src="https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/video/banner-video1.mp4" type="video/mp4" />
-        Your browser does not support the video tag.
-      </video>
-    </div>
-    <div class="carousel-slide">
-      <video autoplay muted loop playsinline>
-        <source src="https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/video/banner-video2.mp4" type="video/mp4" />
-        Your browser does not support the video tag.
-      </video>
-    </div>
-    <!-- Add more video slides if needed -->
   </div>
-</div>
-
 
   <main class="intro" role="main">
     <p><strong>MAGPIE ARTS presents PIE Kits Paint by Number.</strong></p>
     <p>Anyone can create stunning acrylic paintings — No experience required!</p>
     <p>Gift PIE kits on birthdays, anniversaries & celebrations.</p>
     <p class="highlight-red">Turn moments into masterpieces.</p>
-<h1>Paint by Numbers Kits for Adults & Kids – Create Stunning Acrylic Art with MAGPIE ARTS</h1>
+    <h1>Paint by Numbers Kits for Adults & Kids – Create Stunning Acrylic Art with MAGPIE ARTS</h1>
 
-  <p><strong>What Are PIE Kits?</strong></p>
-  <p>PIE Kits are easy-to-use acrylic paint by numbers kits designed for artists of all levels, including beginners and kids. It is paint by number kit made in India. These kits come with all the supplies you need to create beautiful paintings at home.</p>
+    <p><strong>What Are PIE Kits?</strong></p>
+    <p>PIE Kits are easy-to-use acrylic paint by numbers kits designed for artists of all levels, including beginners and kids. It is paint by number kit made in India. These kits come with all the supplies you need to create beautiful paintings at home.</p>
 
-  <p><strong>Perfect Gifts for Birthdays and Celebrations</strong></p>
-  <p>Looking for a unique and creative gift? Our paint by numbers kits make the perfect present for birthdays, anniversaries, or any special occasion.</p>
+    <p><strong>Perfect Gifts for Birthdays and Celebrations</strong></p>
+    <p>Looking for a unique and creative gift? Our paint by numbers kits make the perfect present for birthdays, anniversaries, or any special occasion.</p>
 
-  <p><strong>How to Use a PIE Kit</strong></p>
-  <p>Simply follow the numbered guide to paint each section. No experience needed—turn moments into masterpieces with MAGPIE ARTS.</p>
+    <p><strong>How to Use a PIE Kit</strong></p>
+    <p>Simply follow the numbered guide to paint each section. No experience needed—turn moments into masterpieces with MAGPIE ARTS.</p>
 
-  <p><strong>Why Choose MAGPIE ARTS</strong></p>
-  <p>We provide high-quality kits, exceptional customer service, and inspiring designs to help anyone unleash their creativity.</p>
-
+    <p><strong>Why Choose MAGPIE ARTS</strong></p>
+    <p>We provide high-quality kits, exceptional customer service, and inspiring designs to help anyone unleash their creativity.</p>
   </main>
+
   <footer class="footer-contact" id="contact-section" aria-label="Footer">
-  <div class="contact-info">
-    <p><strong>Contact Us</strong></p>
-    <p>Phone: +91-8128136985 &nbsp;|&nbsp; Email: <a href="mailto:magpieartsinfo@gmail.com" style="color:#fff;text-decoration:underline;">magpieartsinfo@gmail.com</a></p>
-    <p>Address: 285, Manmandir Residency, Ankleshwar, Gujarat-393001</p>
+    <div class="contact-info">
+      <p><strong>Contact Us</strong></p>
+      <p>Phone: +91-8128136985 &nbsp;|&nbsp; Email: <a href="mailto:magpieartsinfo@gmail.com" style="color:#fff;text-decoration:underline;">magpieartsinfo@gmail.com</a></p>
+      <p>Address: 285, Manmandir Residency, Ankleshwar, Gujarat-393001</p>
+    </div>
+    <div class="policy-links" style="margin: 18px 0 0 0; font-size: 0.99rem;">
+      <a href="terms-and-conditions.html" style="color: #dde6f0; text-decoration: underline; margin-right: 12px;">Terms & Conditions</a>
+      <a href="privacy-policy.html" style="color: #dde6f0; text-decoration: underline; margin-right: 12px;">Privacy Policy</a>
+      <a href="return-policy.html" style="color: #dde6f0; text-decoration: underline; margin-right: 12px;">Return Policy</a>
+      <a href="refund-policy.html" style="color: #dde6f0; text-decoration: underline; margin-right: 12px;">Refund Policy</a>
+      <a href="shipping-policy.html" style="color: #dde6f0; text-decoration: underline;">Shipping Policy</a>
+    </div>
+
+    <nav class="social-icons" aria-label="Social media links" role="navigation">
+      <a href="https://api.whatsapp.com/send?phone=918128136985" aria-label="WhatsApp" rel="noopener" target="_blank">
+        <img src="https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/refs/heads/main/images/whatsapp-icon.svg" alt="WhatsApp" width="38" height="38" />
+      </a>
+      <a href="https://www.linkedin.com/company/magpie-arts/?viewAsMember=true" aria-label="LinkedIn" rel="noopener" target="_blank">
+        <img src="https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/refs/heads/main/images/linkedin-icon.svg" alt="LinkedIn" width="38" height="38" />
+      </a>
+      <a href="https://www.instagram.com/magpiearts27?igsh=cWMxZ2UydWV3ZHdy" aria-label="Instagram" rel="noopener" target="_blank">
+        <img src="https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/refs/heads/main/images/instagram-icon.svg" alt="Instagram" width="38" height="38" />
+      </a>
+      <a href="https://www.facebook.com/share/1QVHnxCqRB/" aria-label="Facebook" rel="noopener" target="_blank">
+        <img src="https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/refs/heads/main/images/facebook-icon.svg" alt="Facebook" width="38" height="38" />
+      </a>
+    </nav>
+  </footer>
+
+  <div id="orderLookupModal" aria-modal="true" role="dialog" aria-labelledby="orderLookupTitle" tabindex="-1" hidden>
+    <div class="modal-bg"></div>
+    <div class="modal-content" role="document">
+      <button id="closeOrderLookup" aria-label="Close order lookup">&times;</button>
+      <h2 id="orderLookupTitle">Check Your Orders</h2>
+      <p>Enter your phone number and city to view your orders:</p>
+      <div class="input-group">
+        <input type="tel" id="orderLookupPhone" placeholder="Your 10-digit phone" pattern="[0-9]{10}" aria-label="Phone number to lookup orders" />
+      </div>
+      <div class="input-group">
+        <input type="text" id="orderLookupCity" placeholder="Your city" aria-label="City to lookup orders" />
+      </div>
+      <button id="fetchOrdersBtn" disabled>View Orders</button>
+      <div id="ordersResult"></div>
+    </div>
   </div>
-<div class="policy-links" style="margin: 18px 0 0 0; font-size: 0.99rem;">
-  <a href="terms-and-conditions.html" style="color: #dde6f0; text-decoration: underline; margin-right: 12px;">Terms & Conditions</a>
-  <a href="privacy-policy.html" style="color: #dde6f0; text-decoration: underline; margin-right: 12px;">Privacy Policy</a>
-  <a href="return-policy.html" style="color: #dde6f0; text-decoration: underline; margin-right: 12px;">Return Policy</a>
-  <a href="refund-policy.html" style="color: #dde6f0; text-decoration: underline; margin-right: 12px;">Refund Policy</a>
-  <a href="shipping-policy.html" style="color: #dde6f0; text-decoration: underline;">Shipping Policy</a>
-</div>
 
-  <nav class="social-icons" aria-label="Social media links" role="navigation">
-    <a href="https://api.whatsapp.com/send?phone=918128136985" aria-label="WhatsApp" rel="noopener" target="_blank">
-      <img src="https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/refs/heads/main/images/whatsapp-icon.svg" alt="WhatsApp" width="38" height="38" />
-    </a>
-    <a href="https://www.linkedin.com/company/magpie-arts/?viewAsMember=true" aria-label="LinkedIn" rel="noopener" target="_blank">
-      <img src="https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/refs/heads/main/images/linkedin-icon.svg" alt="LinkedIn" width="38" height="38" />
-    </a>
-    <a href="https://www.instagram.com/magpiearts27?igsh=cWMxZ2UydWV3ZHdy" aria-label="Instagram" rel="noopener" target="_blank">
-      <img src="https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/refs/heads/main/images/instagram-icon.svg" alt="Instagram" width="38" height="38" />
-    </a>
-    <a href="https://www.facebook.com/share/1QVHnxCqRB/" aria-label="Facebook" rel="noopener" target="_blank">
-      <img src="https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/refs/heads/main/images/facebook-icon.svg" alt="Facebook" width="38" height="38" />
-    </a>
-  </nav>
-</footer>
-<div id="orderLookupModal" aria-modal="true" role="dialog" aria-labelledby="orderLookupTitle" tabindex="-1" hidden>
-  <div class="modal-bg"></div>
-  <div class="modal-content" role="document">
-    <button id="closeOrderLookup" aria-label="Close order lookup">&times;</button>
-    <h2 id="orderLookupTitle">Check Your Orders</h2>
-    <p>Enter your phone number and city to view your orders:</p>
-<div class="input-group">
-  <input type="tel" id="orderLookupPhone" placeholder="Your 10-digit phone" pattern="[0-9]{10}" aria-label="Phone number to lookup orders" />
-</div>
-<div class="input-group">
-  <input type="text" id="orderLookupCity" placeholder="Your city" aria-label="City to lookup orders" />
-</div>
-<button id="fetchOrdersBtn" disabled>View Orders</button>
-    <div id="ordersResult"></div>
-  </div>
-</div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-// Initialize Supabase client
-const supabaseUrl = "https://rxtukfjjeruospodnkdz.supabase.co";
-const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ4dHVrZmpqZXJ1b3Nwb2Rua2R6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTc0ODc0NTQsImV4cCI6MjA3MzA2MzQ1NH0.-sgX4XjHiamnzyqDdlmBlrPgaPMgX8GbzdB1c2rnSc0";
-const supabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey);
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // Initialize Supabase client
+    const supabaseUrl = "https://rxtukfjjeruospodnkdz.supabase.co";
+    const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ4dHVrZmpqZXJ1b3Nwb2Rua2R6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTc0ODc0NTQsImV4cCI6MjA3MzA2MzQ1NH0.-sgX4XjHiamnzyqDdlmBlrPgaPMgX8GbzdB1c2rnSc0";
+    const supabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey);
 
-// Menu toggle logic
-const menuIcon = document.querySelector('.menu-icon');
-const sideMenu = document.getElementById('sideMenu');
-const menuOverlay = document.getElementById('menuOverlay');
+    // Menu toggle logic
+    const menuIcon = document.querySelector('.menu-icon');
+    const sideMenu = document.getElementById('sideMenu');
+    const menuOverlay = document.getElementById('menuOverlay');
 
-function toggleMenu() {
-  if (sideMenu.classList.contains('open')) {
-    closeMenu();
-  } else {
-    openMenu();
-  }
-}
-
-menuIcon.addEventListener('click', toggleMenu);
-menuIcon.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter' || e.key === ' ') {
-    e.preventDefault();
-    toggleMenu();
-  }
-});
-
-menuOverlay.addEventListener('click', closeMenu);
-
-function openMenu() {
-  sideMenu.classList.add("open");
-  menuOverlay.classList.add("visible");
-  document.body.style.overflow = "hidden";
-}
-
-function closeMenu() {
-  sideMenu.classList.remove("open");
-  menuOverlay.classList.remove("visible");
-  document.body.style.overflow = "";
-}
-
-// Navigation links inside side menu
-document.getElementById('menuPaintByNumber').addEventListener('click', e => {
-  e.preventDefault();
-  window.location.href = 'https://magpieartsinfo.github.io/Magpie-Arts/shop.html#paint';
-  closeMenu();
-});
-document.getElementById('menuCustom').addEventListener('click', e => {
-  e.preventDefault();
-  window.location.href = 'https://magpieartsinfo.github.io/Magpie-Arts/shop.html#custom';
-  closeMenu();
-});
-document.getElementById('menuDevotion').addEventListener('click', e => {
-  e.preventDefault();
-  window.location.href = 'https://magpieartsinfo.github.io/Magpie-Arts/shop.html#devotion';
-  closeMenu();
-});
-document.getElementById('menuScenery').addEventListener('click', e => {
-  e.preventDefault();
-  window.location.href = 'https://magpieartsinfo.github.io/Magpie-Arts/shop.html#scenery';
-  closeMenu();
-});
-document.getElementById('menuCart').addEventListener('click', e => {
-  e.preventDefault();
-  window.location.href = 'https://magpieartsinfo.github.io/Magpie-Arts/cart.html';
-  closeMenu();
-});
-
-// Order Lookup Popup Script
-const orderLookupModal = document.getElementById('orderLookupModal');
-const menuOrderLookupBtn = document.getElementById('menuOrderLookup');
-const closeOrderLookupBtn = document.getElementById('closeOrderLookup');
-const fetchOrdersBtn = document.getElementById('fetchOrdersBtn');
-const orderLookupPhoneInput = document.getElementById('orderLookupPhone');
-const orderLookupCityInput = document.getElementById('orderLookupCity');
-const ordersResult = document.getElementById('ordersResult');
-
-function validateInputs() {
-  const phoneValid = orderLookupPhoneInput.validity.valid && orderLookupPhoneInput.value.trim().length === 10;
-  const cityValid = orderLookupCityInput.value.trim().length > 0;
-  fetchOrdersBtn.disabled = !(phoneValid && cityValid);
-}
-
-menuOrderLookupBtn.addEventListener('click', (e) => {
-  e.preventDefault();
-  orderLookupModal.hidden = false;
-  orderLookupPhoneInput.value = '';
-  orderLookupCityInput.value = '';
-  fetchOrdersBtn.disabled = true;
-  ordersResult.innerHTML = '';
-  orderLookupPhoneInput.focus();
-  closeMenu();
-});
-
-closeOrderLookupBtn.addEventListener('click', () => {
-  orderLookupModal.hidden = true;
-});
-
-orderLookupPhoneInput.addEventListener('input', validateInputs);
-orderLookupCityInput.addEventListener('input', validateInputs);
-
-orderLookupModal.querySelector('.modal-bg').addEventListener('click', () => {
-  orderLookupModal.hidden = true;
-});
-
-fetchOrdersBtn.addEventListener('click', async () => {
-  const phone = orderLookupPhoneInput.value.trim();
-  const city = orderLookupCityInput.value.trim();
-  if (!phone || !city) return;
-  ordersResult.innerHTML = 'Loading orders...';
-  try {
-    const { data: orders, error } = await supabaseClient
-      .from('orders')
-      .select('id, customer_name, product_list, total_amount, status')
-      .eq('phone', phone)
-      .ilike('city', city)
-      .order('id', { ascending: false });
-
-    if (error) {
-      ordersResult.innerHTML = `<p style="color:red;">Error loading orders: ${error.message}</p>`;
-      return;
+    function toggleMenu() {
+      if (sideMenu.classList.contains('open')) {
+        closeMenu();
+      } else {
+        openMenu();
+      }
     }
 
-    if (!orders.length) {
-      ordersResult.textContent = 'No orders found for this phone and city.';
-      return;
-    }
-
-    ordersResult.innerHTML = '';
-    orders.forEach(order => {
-      const products = JSON.parse(order.product_list || '[]');
-      const productHtml = products.map(
-        p => `<ul class="order-product"><li><strong>${p.title}</strong> ${p.size ? '- Size: ' + p.size : ''} ${p.palette ? '- Palette: ' + p.palette : ''}</li></ul>`
-      ).join('');
-
-      const orderHtml = `
-        <div class="order-item" tabindex="0" aria-label="Order ${order.id}">
-          <div class="order-id">Order ID: ${order.id}</div>
-          <div>Customer: ${order.customer_name}</div>
-          <div>Amount: ₹${order.total_amount.toFixed(2)}</div>
-          <div>Status: <span class="order-status">${order.status || 'Order in process'}</span></div>
-          <div>Products: ${productHtml}</div>
-        </div>
-      `;
-      ordersResult.insertAdjacentHTML('beforeend', orderHtml);
+    menuIcon.addEventListener('click', toggleMenu);
+    menuIcon.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleMenu();
+      }
     });
-  } catch (err) {
-    ordersResult.innerHTML = `<p style="color:red;">Unexpected error: ${err.message}</p>`;
-  }
-});
-</script>
 
+    menuOverlay.addEventListener('click', closeMenu);
+
+    function openMenu() {
+      sideMenu.classList.add("open");
+      menuOverlay.classList.add("visible");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeMenu() {
+      sideMenu.classList.remove("open");
+      menuOverlay.classList.remove("visible");
+      document.body.style.overflow = "";
+    }
+
+    // Navigation links inside side menu
+    document.getElementById('menuPaintByNumber').addEventListener('click', e => {
+      e.preventDefault();
+      window.location.href = 'https://magpieartsinfo.github.io/Magpie-Arts/shop.html#paint';
+      closeMenu();
+    });
+    document.getElementById('menuCustom').addEventListener('click', e => {
+      e.preventDefault();
+      window.location.href = 'https://magpieartsinfo.github.io/Magpie-Arts/shop.html#custom';
+      closeMenu();
+    });
+    document.getElementById('menuDevotion').addEventListener('click', e => {
+      e.preventDefault();
+      window.location.href = 'https://magpieartsinfo.github.io/Magpie-Arts/shop.html#devotion';
+      closeMenu();
+    });
+    document.getElementById('menuScenery').addEventListener('click', e => {
+      e.preventDefault();
+      window.location.href = 'https://magpieartsinfo.github.io/Magpie-Arts/shop.html#scenery';
+      closeMenu();
+    });
+    document.getElementById('menuCart').addEventListener('click', e => {
+      e.preventDefault();
+      window.location.href = 'https://magpieartsinfo.github.io/Magpie-Arts/cart.html';
+      closeMenu();
+    });
+
+    // Order Lookup Popup Script
+    const orderLookupModal = document.getElementById('orderLookupModal');
+    const menuOrderLookupBtn = document.getElementById('menuOrderLookup');
+    const closeOrderLookupBtn = document.getElementById('closeOrderLookup');
+    const fetchOrdersBtn = document.getElementById('fetchOrdersBtn');
+    const orderLookupPhoneInput = document.getElementById('orderLookupPhone');
+    const orderLookupCityInput = document.getElementById('orderLookupCity');
+    const ordersResult = document.getElementById('ordersResult');
+
+    function validateInputs() {
+      const phoneValid = orderLookupPhoneInput.validity.valid && orderLookupPhoneInput.value.trim().length === 10;
+      const cityValid = orderLookupCityInput.value.trim().length > 0;
+      fetchOrdersBtn.disabled = !(phoneValid && cityValid);
+    }
+
+    menuOrderLookupBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      orderLookupModal.hidden = false;
+      orderLookupPhoneInput.value = '';
+      orderLookupCityInput.value = '';
+      fetchOrdersBtn.disabled = true;
+      ordersResult.innerHTML = '';
+      orderLookupPhoneInput.focus();
+      closeMenu();
+    });
+
+    closeOrderLookupBtn.addEventListener('click', () => {
+      orderLookupModal.hidden = true;
+    });
+
+    orderLookupPhoneInput.addEventListener('input', validateInputs);
+    orderLookupCityInput.addEventListener('input', validateInputs);
+
+    orderLookupModal.querySelector('.modal-bg').addEventListener('click', () => {
+      orderLookupModal.hidden = true;
+    });
+
+    fetchOrdersBtn.addEventListener('click', async () => {
+      const phone = orderLookupPhoneInput.value.trim();
+      const city = orderLookupCityInput.value.trim();
+      if (!phone || !city) return;
+      ordersResult.innerHTML = 'Loading orders...';
+      try {
+        const { data: orders, error } = await supabaseClient
+          .from('orders')
+          .select('id, customer_name, product_list, total_amount, status')
+          .eq('phone', phone)
+          .ilike('city', city)
+          .order('id', { ascending: false });
+
+        if (error) {
+          ordersResult.innerHTML = `<p style="color:red;">Error loading orders: ${error.message}</p>`;
+          return;
+        }
+
+        if (!orders.length) {
+          ordersResult.textContent = 'No orders found for this phone and city.';
+          return;
+        }
+
+        ordersResult.innerHTML = '';
+        orders.forEach(order => {
+          const products = JSON.parse(order.product_list || '[]');
+          const productHtml = products.map(
+            p => `<ul class="order-product"><li><strong>${p.title}</strong> ${p.size ? '- Size: ' + p.size : ''} ${p.palette ? '- Palette: ' + p.palette : ''}</li></ul>`
+          ).join('');
+
+          const orderHtml = `
+            <div class="order-item" tabindex="0" aria-label="Order ${order.id}">
+              <div class="order-id">Order ID: ${order.id}</div>
+              <div>Customer: ${order.customer_name}</div>
+              <div>Amount: ₹${order.total_amount.toFixed(2)}</div>
+              <div>Status: <span class="order-status">${order.status || 'Order in process'}</span></div>
+              <div>Products: ${productHtml}</div>
+            </div>
+          `;
+          ordersResult.insertAdjacentHTML('beforeend', orderHtml);
+        });
+      } catch (err) {
+        ordersResult.innerHTML = `<p style="color:red;">Unexpected error: ${err.message}</p>`;
+      }
+    });
+  </script>
 </body>
 </html>
