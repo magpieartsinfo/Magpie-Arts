@@ -256,11 +256,13 @@
       text-align: center;
     }
 
+    /* Read-only average rating display on shop page */
     .product-rating {
       display: flex;
       flex-direction: column;
       align-items: center;
       margin-bottom: 0.5rem;
+      pointer-events: none;
     }
 
     .rating-stars-row {
@@ -271,29 +273,36 @@
 
     .rating-review-row {
       font-size: 0.9rem;
-      color: #666;
+      font-weight: 600;
+      color: #475569;
       margin-top: 4px;
     }
 
+    /* Grey outline when unselected, red when selected */
     .wishlist-heart {
       position: absolute;
       top: 22px;
       right: 22px;
       font-size: 1.9rem;
-      color: #bbb;
+      color: #f4f7fc;
+      -webkit-text-stroke: 1.5px #8e9bb3;
+      text-shadow: 0 2px 6px rgba(30, 58, 138, 0.12);
       cursor: pointer;
-      transition: color 0.25s;
+      transition: color 0.25s, -webkit-text-stroke 0.25s, text-shadow 0.25s, transform 0.15s;
       user-select: none;
       z-index: 22;
     }
 
-    .wishlist-heart.wishlisted {
+    .wishlist-heart:hover {
+      transform: scale(1.12);
       color: #e84265;
-      text-shadow: 0 3px 12px #fda3bb;
+      -webkit-text-stroke: 1.5px #c92a4b;
     }
 
-    .wishlist-heart:hover {
+    .wishlist-heart.wishlisted {
       color: #e84265;
+      -webkit-text-stroke: 1.5px #c92a4b;
+      text-shadow: 0 3px 12px #fda3bb;
     }
 
     #wishlistModal {
@@ -772,6 +781,12 @@
         top: 12px;
         right: 12px;
         font-size: 1.25rem;
+        -webkit-text-stroke: 1.1px #8e9bb3;
+      }
+
+      .wishlist-heart.wishlisted,
+      .wishlist-heart:hover {
+        -webkit-text-stroke: 1.1px #c92a4b;
       }
 
       #wishlistModal {
@@ -937,26 +952,52 @@
 
     let products = [];
     let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+    let supabaseRatingsMap = {};
     const productsGrid = document.getElementById('productsGrid');
     const wishlistModal = document.getElementById('wishlistModal');
     const wishlistItems = document.getElementById('wishlistItems');
     const wishlistLink = document.getElementById('wishlist-link');
     let currentCategory = 'All';
 
-    function getRatingKey(product) {
-      return "review_" + (product.title || "").replace(/\s+/g, "_");
-    }
-
-    function loadRatings(product) {
-      const key = getRatingKey(product);
-      return JSON.parse(localStorage.getItem(key) || "[]");
+    function getProductReviewKey(product) {
+      return String(product.id || product.title || '').trim();
     }
 
     function getAverageRating(product) {
-      const reviews = loadRatings(product);
-      if (reviews.length === 0) return { avg: 0, count: 0 };
-      const sum = reviews.reduce((acc, r) => acc + r.stars, 0);
-      return { avg: sum / reviews.length, count: reviews.length };
+      const key = getProductReviewKey(product);
+      const stats = supabaseRatingsMap[key];
+      if (!stats || stats.count === 0) return { avg: 0, count: 0 };
+      return { avg: stats.sum / stats.count, count: stats.count };
+    }
+
+    async function loadSupabaseRatings() {
+      try {
+        const { data, error } = await supabaseClient
+          .from('product_reviews')
+          .select('product_id, rating');
+
+        if (error) {
+          console.error('Error loading ratings from Supabase:', error.message);
+          return;
+        }
+
+        const map = {};
+        (data || []).forEach(row => {
+          const pid = String(row.product_id || '').trim();
+          const numRating = Number(row.rating);
+          if (!pid || !numRating) return;
+          if (!map[pid]) {
+            map[pid] = { sum: 0, count: 0 };
+          }
+          map[pid].sum += numRating;
+          map[pid].count += 1;
+        });
+
+        supabaseRatingsMap = map;
+        renderProducts();
+      } catch (err) {
+        console.error('Unexpected rating fetch error:', err);
+      }
     }
 
     async function loadProductsFromGitHub() {
@@ -966,6 +1007,7 @@
         if (!response.ok) throw new Error('Could not fetch products.json');
         products = await response.json();
         renderProducts();
+        await loadSupabaseRatings();
       } catch (error) {
         console.error('Error loading products:', error);
         productsGrid.innerHTML = `<div class="error-message">
@@ -1014,14 +1056,14 @@
           </div>
           <div class="product-title">${prod.title}</div>
           <div class="product-price">Starting at Rs. ${getStartingPrice(prod).toLocaleString()}</div>
-          <div class="product-rating">
+          <div class="product-rating" aria-label="Average rating ${avg.toFixed(1)} out of 5 from ${count} reviews">
             <div class="rating-stars-row">
               ${Array.from({length: 5}, (_, i) =>
-                `<span style="color:${i < Math.round(avg) ? "#ffbc0a":"#bbb"};font-size:1.22rem;margin:0 2px;">★</span>`
+                `<span style="color:${i < Math.round(avg) ? "#ffbc0a":"#cbd5e1"};font-size:1.22rem;margin:0 2px;">★</span>`
               ).join('')}
             </div>
             <div class="rating-review-row">
-              ${count > 0 ? `(${count} review${count > 1 ? "s" : ""})` : ""}
+              ${count > 0 ? `${avg.toFixed(1)} (${count} review${count > 1 ? "s" : ""})` : "0.0 (0 reviews)"}
             </div>
           </div>
           <span title="Add to Wishlist" class="wishlist-heart ${wishlist.includes(originalIndex) ? 'wishlisted' : ''}" onclick="toggleWishlist(event, ${originalIndex})">❤</span>
