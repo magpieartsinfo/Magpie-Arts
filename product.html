@@ -200,12 +200,20 @@
       color: #cacaca;
       user-select: none;
       margin-bottom: 0.7rem;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
     }
 
     .star-review .star {
       cursor: pointer;
-      transition: color 0.2s;
-      color: #bbb;
+      transition: color 0.2s, transform 0.15s;
+      color: #cbd5e1;
+    }
+
+    .star-review .star:hover {
+      transform: scale(1.12);
     }
 
     .star-review .star.selected {
@@ -215,11 +223,12 @@
     .review-count {
       font-size: 0.95rem;
       margin-left: 8px;
-      color: #666;
+      color: #475569;
+      font-weight: 600;
     }
 
     #submitReviewBtn {
-      margin-left: 12px;
+      margin-left: 8px;
       padding: 6px 14px;
       font-weight: 600;
       background: #0472ff;
@@ -368,20 +377,6 @@
       margin-bottom: 1.2em;
     }
 
-    .loading-msg {
-      text-align: center;
-      padding: 60px 20px;
-      font-size: 1.2rem;
-      color: #0472ff;
-    }
-
-    .error-msg {
-      text-align: center;
-      padding: 60px 20px;
-      font-size: 1.2rem;
-      color: #e84265;
-    }
-
     @media (max-width: 1020px) {
       .prod-viewer {
         flex-direction: column;
@@ -507,7 +502,6 @@
     const KIT_INFO_IMG_1 = "https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/images/kit-includes.png";
     const KIT_INFO_IMG_2 = "https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/images/size-selector.png";
 
-    // Global variables
     let supabaseClient = null;
     let products = [];
     let currentProduct = null;
@@ -515,7 +509,6 @@
     let currentImageIndex = 0;
     let selectedRating = 0;
 
-    // Global functions
     function goBack() {
       window.history.back();
     }
@@ -530,6 +523,10 @@
         product.image2 || KIT_INFO_IMG_1,
         product.image3 || KIT_INFO_IMG_2
       ];
+    }
+
+    function getProductReviewId(product) {
+      return String((product && (product.id || product.title)) || '').trim();
     }
 
     function addToCart() {
@@ -567,12 +564,10 @@
     }
 
     document.addEventListener('DOMContentLoaded', function () {
-      // Initialize Supabase
       const supabaseUrl = "https://rxtukfjjeruospodnkdz.supabase.co";
       const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ4dHVrZmpqZXJ1b3Nwb2Rua2R6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTc0ODc0NTQsImV4cCI6MjA3MzA2MzQ1NH0.-sgX4XjHiamnzyqDdlmBlrPgaPMgX8GbzdB1c2rnSc0";
       supabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey);
 
-      // DOM Elements
       const productTitleElem = document.getElementById('productTitle');
       const descAreaElem = document.getElementById('descArea');
       const productPriceElem = document.getElementById('productPrice');
@@ -591,7 +586,6 @@
       const orderForm = document.getElementById('orderForm');
       const stars = [...starReview.querySelectorAll('.star')];
 
-      // Event Listeners
       backBtn.addEventListener('click', goBack);
       addToCartBtn.addEventListener('click', addToCart);
       viewCartBtn.addEventListener('click', goToCart);
@@ -601,10 +595,9 @@
           const response = await fetch('products.json?v=' + Date.now());
           if (!response.ok) throw new Error('Could not fetch products: ' + response.status);
           products = await response.json();
-          console.log('✅ Loaded products:', products);
           loadProduct();
         } catch (error) {
-          console.error('❌ Fetch error:', error);
+          console.error('Fetch error:', error);
           productTitleElem.textContent = "Error loading product";
           descAreaElem.textContent = "Please refresh the page. Make sure products.json exists in repo root.";
         }
@@ -619,7 +612,6 @@
           return;
         }
         currentProduct = products[index];
-        console.log('✅ Loaded product:', currentProduct);
         setupProduct();
       }
 
@@ -715,7 +707,7 @@
           uploadInput.required = false;
         }
 
-        renderReview(currentProduct);
+        renderReviewFromSupabase(currentProduct);
       }
 
       function highlightStars(rating) {
@@ -726,7 +718,13 @@
 
       stars.forEach((star, idx) => {
         star.addEventListener("mouseenter", () => highlightStars(idx + 1));
-        star.addEventListener("mouseleave", () => highlightStars(selectedRating));
+        star.addEventListener("mouseleave", () => {
+          if (selectedRating > 0) {
+            highlightStars(selectedRating);
+          } else {
+            renderReviewFromSupabase(currentProduct);
+          }
+        });
         star.addEventListener("click", () => {
           selectedRating = idx + 1;
           highlightStars(selectedRating);
@@ -735,54 +733,51 @@
       });
 
       submitBtn.addEventListener("click", async () => {
-        if (selectedRating === 0) return;
-        await saveReviewToSupabase(currentProduct, selectedRating);
-        selectedRating = 0;
-        highlightStars(0);
+        if (selectedRating === 0 || !currentProduct) return;
         submitBtn.disabled = true;
+        const saved = await saveReviewToSupabase(currentProduct, selectedRating);
+        selectedRating = 0;
         await renderReviewFromSupabase(currentProduct);
-        alert("Thank you for your review!");
+        if (saved) {
+          alert("Thank you for your review!");
+        }
       });
 
-      function renderReview(product) {
-        let reviews = loadReview(product);
-        let avg = reviews.length > 0 ? (reviews.reduce((acc, r) => acc + r.stars, 0) / reviews.length).toFixed(1) : 0;
-        let count = reviews.length;
-        stars.forEach((star, i) => star.classList.toggle("selected", i < Math.round(avg)));
-        document.getElementById("reviewCount").textContent = count ? `(${count} review${count > 1 ? "s" : ""}, avg ${avg}★)` : "(0 reviews)";
-        submitBtn.disabled = true;
-      }
-
-      function getReviewKey(product) {
-        return "review_" + (product.title || "").replace(/\s+/g, "_");
-      }
-
-      function loadReview(product) {
-        const key = getReviewKey(product);
-        return JSON.parse(localStorage.getItem(key) || "[]");
-      }
-
-      async function saveReviewToSupabase(product, stars) {
-        const { error } = await supabaseClient.from('reviews').insert([{
-          product_title: product.title,
-          stars: stars,
-          timestamp: Date.now()
-        }]);
-        if (error) console.error("Review save error:", error);
+      async function saveReviewToSupabase(product, ratingValue) {
+        const pid = getProductReviewId(product);
+        const { error } = await supabaseClient
+          .from('product_reviews')
+          .insert([{
+            product_id: pid,
+            rating: ratingValue
+          }]);
+        if (error) {
+          console.error("Review save error:", error);
+          alert("Could not save rating: " + error.message);
+          return false;
+        }
+        return true;
       }
 
       async function loadReviewsFromSupabase(product) {
-        const { data, error } = await supabaseClient.from('reviews').select('*').eq('product_title', product.title);
-        return error ? [] : data || [];
+        const pid = getProductReviewId(product);
+        const { data, error } = await supabaseClient
+          .from('product_reviews')
+          .select('rating')
+          .eq('product_id', pid);
+        return error ? [] : (data || []);
       }
 
       async function renderReviewFromSupabase(product) {
-        let reviews = await loadReviewsFromSupabase(product);
-        let avg = reviews.length > 0 ? (reviews.reduce((acc, r) => acc + r.stars, 0) / reviews.length).toFixed(1) : 0;
-        let count = reviews.length;
-        stars.forEach((star, i) => star.classList.toggle("selected", i < Math.round(avg)));
-        document.getElementById("reviewCount").textContent = count ? `(${count} review${count > 1 ? "s" : ""}, avg ${avg}★)` : "(0 reviews)";
-        submitBtn.disabled = true;
+        const reviews = await loadReviewsFromSupabase(product);
+        const count = reviews.length;
+        const sum = reviews.reduce((acc, r) => acc + Number(r.rating || 0), 0);
+        const avg = count > 0 ? (sum / count).toFixed(1) : "0.0";
+        stars.forEach((star, i) => star.classList.toggle("selected", i < Math.round(Number(avg))));
+        document.getElementById("reviewCount").textContent = count
+          ? `(${count} review${count > 1 ? "s" : ""}, avg ${avg}★)`
+          : "(0.0 avg, 0 reviews)";
+        submitBtn.disabled = selectedRating === 0;
       }
 
       function createOptionButtons(container, options, groupName) {
@@ -864,7 +859,6 @@
 
       orderForm.addEventListener('submit', buyNow);
 
-      // Start loading
       fetchProducts();
     });
   </script>
