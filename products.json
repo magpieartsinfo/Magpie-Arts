@@ -1,27 +1,5 @@
 [
   {
-    "title": "Custom PIE Kit",
-    "desc": "' Turn Moments into Masterpiece'",
-    "priceS1C16": 900,
-    "priceS1C20": 1000,
-    "priceS2C20": 1400,
-    "priceS2C24": 1500,
-    "image": "https://raw.githubusercontent.com/magpieartsinfo/magpiearts-assets/main/magpie-arts-site/images/Mummy-Ppa.png",
-    "category": "Custom",
-    "isCustomKit": true
-  },
-  {
-    "title": "Custom Cutie PIE Kit",
-    "desc": "Turn childhood magic into art! Create your own masterpiece with Magpie Arts’ PIE Kits, the DIY( Do It Yourself) kit that capture precious baby memories into Masterpiece.\\\"\\n\\nSimply upload your favorite baby photo, and receive a premium kit with a numbered canvas, vibrant acrylic paints, and quality brushes",
-    "priceS1C16": 900,
-    "priceS1C20": 1000,
-    "priceS2C20": 1400,
-    "priceS2C24": 1500,
-    "image": "https://github.com/magpieartsinfo/Magpie-Arts/raw/main/images/baby1.jpg",
-    "category": "Custom",
-    "isCustomKit": true
-  },
-  {
     "title": "Krishna 1",
     "desc": "PIE KIT - Krishna make divine blessing of Krishna through Paint by number kit",
     "priceS1C16": 900,
@@ -53,6 +31,28 @@
     "image": "https://raw.githubusercontent.com/magpieartsinfo/magpiearts-assets/main/magpie-arts-site/images/radha%20krishna.webp",
     "category": "Devotion/Spiritual",
     "isCustomKit": false
+  },
+  {
+    "title": "Custom PIE Kit",
+    "desc": "' Turn Moments into Masterpiece'",
+    "priceS1C16": 900,
+    "priceS1C20": 1000,
+    "priceS2C20": 1400,
+    "priceS2C24": 1500,
+    "image": "https://github.com/magpieartsinfo/Magpie-Arts/blob/main/images/Custom%20PIE%20Kit.png",
+    "category": "Custom",
+    "isCustomKit": true
+  },
+  {
+    "title": "Custom Cutie PIE Kit",
+    "desc": "\"Turn childhood magic into art! Create your own masterpiece with Magpie Arts’ PIE Kits, the DIY( Do It Yourself) kit that capture precious baby memories into Masterpiece.\"\n\nSimply upload your favorite baby photo, and receive a premium kit with a numbered canvas, vibrant acrylic paints, and quality brushes",
+    "priceS1C16": 900,
+    "priceS1C20": 1000,
+    "priceS2C20": 1400,
+    "priceS2C24": 1500,
+    "image": "https://github.com/magpieartsinfo/Magpie-Arts/raw/main/images/baby1.jpg",
+    "category": "Custom",
+    "isCustomKit": true
   },
   {
     "title": "Ganesh JI",
@@ -95,6 +95,61 @@
     "priceS2C20": 1400,
     "priceS2C24": 1500,
     "image": "https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/images/shivji 2.webp",
+    "category": "Devotion/Spiritual",
+    "isCustomKit": false
+  },
+  {
+    "title": "LION KING PIE Kit",
+    "desc": "Bring the king of the jungle to life with our Lion King PIE Kit! This paint-by-numbers set includes everything you need to easily create a majestic lion masterpiece—no art experience required. Perfect for both beginners and wildlife lovers.",
+    "priceS1C16": 900,
+    "priceS1C20": 1000,
+    "priceS2C20": 1400,
+    "priceS2C24": 1500,
+    "image": "https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/images/LION KING.jpg",
+    "category": "Scenery/Wonders",
+    "isCustomKit": false
+  },
+  {
+    "title": "Farm House",
+    "desc": "Paint your own peaceful retreat with the Dream House PIE Kit! Create a House cottage surrounded by vibrant gardens and mountain views—no experience needed. Perfect for relaxation and adding a touch of paradise to your home.",
+    "priceS1C16": 900,
+    "priceS1C20": 1000,
+    "priceS2C20": 1400,
+    "priceS2C24": 1500,
+    "image": "https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/images/Ghar.jpg",
+    "category": "Scenery/Wonders",
+    "isCustomKit": false
+  },
+  {
+    "title": "Lion Family PIE Kit",
+    "desc": "Paint a heartwarming jungle scene with the Lion Family PIE Kit. Create a majestic lion and playful cubs nestled in lush greenery—perfect for animal lovers and all ages, no painting experience needed.",
+    "priceS1C16": 900,
+    "priceS1C20": 1000,
+    "priceS2C20": 1400,
+    "priceS2C24": 1500,
+    "image": "https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/images/Lion Family.jpg",
+    "category": "Scenery/Wonders",
+    "isCustomKit": false
+  },
+  {
+    "title": "Durga Maa PIE Kit",
+    "desc": "Durga Maa PIE Kit - Create a vibrant tribute to the goddess, no painting experience needed! Enjoy easy, step-by-step art while bringing festive colors and divine energy to your space.",
+    "priceS1C16": 900,
+    "priceS1C20": 1000,
+    "priceS2C20": 1400,
+    "priceS2C24": 1500,
+    "image": "https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/images/Durga%20Maa.png",
+    "category": "Devotion/Spiritual",
+    "isCustomKit": false
+  },
+  {
+    "title": "Manohar PIE Kit",
+    "desc": "Bring divine beauty to your art with this Lord Krishna PIE Kit! Paint the enchanting blue deity adorned with vibrant flowers, peacocks, and rich festival colors—perfect for spiritual décor or gifting, with no painting experience needed.",
+    "priceS1C16": 900,
+    "priceS1C20": 1000,
+    "priceS2C20": 1400,
+    "priceS2C24": 1500,
+    "image": "https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/images/Manohar.jpg",
     "category": "Devotion/Spiritual",
     "isCustomKit": false
   }
