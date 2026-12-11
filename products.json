@@ -39,7 +39,7 @@
     "priceS1C20": 1000,
     "priceS2C20": 1400,
     "priceS2C24": 1500,
-    "image": "https://github.com/magpieartsinfo/Magpie-Arts/blob/main/images/Custom%20PIE%20Kit.png",
+    "image": "https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/images/Custom%20PIE%20Kit.png",
     "category": "Custom",
     "isCustomKit": true
   },
