@@ -50,7 +50,7 @@
     "priceS1C20": 1000,
     "priceS2C20": 1400,
     "priceS2C24": 1500,
-    "image": "https://github.com/magpieartsinfo/Magpie-Arts/raw/main/images/baby1.jpg",
+    "image": "https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/images/Cutie%20PIE%20Kit.png",
     "category": "Custom",
     "isCustomKit": true
   },
@@ -132,17 +132,6 @@
     "isCustomKit": false
   },
   {
-    "title": "Durga Maa PIE Kit",
-    "desc": "Durga Maa PIE Kit - Create a vibrant tribute to the goddess, no painting experience needed! Enjoy easy, step-by-step art while bringing festive colors and divine energy to your space.",
-    "priceS1C16": 900,
-    "priceS1C20": 1000,
-    "priceS2C20": 1400,
-    "priceS2C24": 1500,
-    "image": "https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/images/Durga%20Maa.png",
-    "category": "Devotion/Spiritual",
-    "isCustomKit": false
-  },
-  {
     "title": "Manohar PIE Kit",
     "desc": "Bring divine beauty to your art with this Lord Krishna PIE Kit! Paint the enchanting blue deity adorned with vibrant flowers, peacocks, and rich festival colors—perfect for spiritual décor or gifting, with no painting experience needed.",
     "priceS1C16": 900,
@@ -150,6 +139,102 @@
     "priceS2C20": 1400,
     "priceS2C24": 1500,
     "image": "https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/images/Manohar.jpg",
+    "category": "Devotion/Spiritual",
+    "isCustomKit": false
+  },
+  {
+    "id": "1797234595337",
+    "title": "Durgaa Maa 1",
+    "desc": "Paint the Goddess of Strength with your own hands. This Maa Durga paint-by-number kit turns a quiet evening into a calming, mindful ritual, and you end up with a vibrant, devotional canvas that brings power and positivity to your home.",
+    "priceS1C16": 900,
+    "priceS1C20": 1000,
+    "priceS2C20": 1400,
+    "priceS2C24": 1500,
+    "image": "https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/images/DurgaMaa1.png",
+    "category": "Devotion/Spiritual",
+    "isCustomKit": false
+  },
+  {
+    "id": "1797234735464",
+    "title": "Durgaa Maa 2",
+    "desc": "Paint the Goddess of Strength with your own hands. This Maa Durga paint-by-number kit turns a quiet evening into a calming, mindful ritual, and you end up with a vibrant, devotional canvas that brings power and positivity to your home.",
+    "priceS1C16": 900,
+    "priceS1C20": 1000,
+    "priceS2C20": 1400,
+    "priceS2C24": 1500,
+    "image": "https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/images/DurgaMaa2.png",
+    "category": "Devotion/Spiritual",
+    "isCustomKit": false
+  },
+  {
+    "id": "1797234805477",
+    "title": "Durgaa Maa 3",
+    "desc": "Paint the Goddess of Strength with your own hands. This Maa Durga paint-by-number kit turns a quiet evening into a calming, mindful ritual, and you end up with a vibrant, devotional canvas that brings power and positivity to your home.",
+    "priceS1C16": 900,
+    "priceS1C20": 1000,
+    "priceS2C20": 1400,
+    "priceS2C24": 1500,
+    "image": "https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/images/DurgaMaa3.png",
+    "category": "Devotion/Spiritual",
+    "isCustomKit": false
+  },
+  {
+    "id": "1797234872237",
+    "title": "Durgaa Maa 4",
+    "desc": "Paint the Goddess of Strength with your own hands. This Maa Durga paint-by-number kit turns a quiet evening into a calming, mindful ritual, and you end up with a vibrant, devotional canvas that brings power and positivity to your home.",
+    "priceS1C16": 900,
+    "priceS1C20": 1000,
+    "priceS2C20": 1400,
+    "priceS2C24": 1500,
+    "image": "https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/images/DurgaMaa4.png",
+    "category": "Devotion/Spiritual",
+    "isCustomKit": false
+  },
+  {
+    "id": "1797240640861",
+    "title": "Krishna Mandala 1",
+    "desc": "Bring home the serene presence of Lord Krishna with this paint-by-number kit with his peacock feather and beautiful mandala design. It's a relaxing, mindful meditative escape  with shri Krishna that lets you create something sacred with your own hands.",
+    "priceS1C16": 900,
+    "priceS1C20": 1000,
+    "priceS2C20": 1400,
+    "priceS2C24": 1500,
+    "image": "https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/images/KrishnaMandala1.png",
+    "category": "Devotion/Spiritual",
+    "isCustomKit": false
+  },
+  {
+    "id": "1797240732069",
+    "title": "Krishna Mandala 2",
+    "desc": "Bring home the serene presence of Lord Krishna with this paint-by-number kit with his peacock feather and beautiful mandala design. It's a relaxing, mindful meditative escape  with shri Krishna that lets you create something sacred with your own hands.",
+    "priceS1C16": 900,
+    "priceS1C20": 1000,
+    "priceS2C20": 1400,
+    "priceS2C24": 1500,
+    "image": "https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/images/KrishnaMandala2.png",
+    "category": "Devotion/Spiritual",
+    "isCustomKit": false
+  },
+  {
+    "id": "1797240785825",
+    "title": "Krishna Mandala 3",
+    "desc": "Bring home the serene presence of Lord Krishna with this paint-by-number kit with his peacock feather and beautiful mandala design. It's a relaxing, mindful meditative escape  with shri Krishna that lets you create something sacred with your own hands.",
+    "priceS1C16": 900,
+    "priceS1C20": 1000,
+    "priceS2C20": 1400,
+    "priceS2C24": 1500,
+    "image": "https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/images/KrishnaMandala3.png",
+    "category": "Devotion/Spiritual",
+    "isCustomKit": false
+  },
+  {
+    "id": "1797240815065",
+    "title": "Krishna Mandala 4",
+    "desc": "Bring home the serene presence of Lord Krishna with this paint-by-number kit with his peacock feather and beautiful mandala design. It's a relaxing, mindful meditative escape  with shri Krishna that lets you create something sacred with your own hands.",
+    "priceS1C16": 900,
+    "priceS1C20": 1000,
+    "priceS2C20": 1400,
+    "priceS2C24": 1500,
+    "image": "https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/images/KrishnaMandala4.png",
     "category": "Devotion/Spiritual",
     "isCustomKit": false
   }
