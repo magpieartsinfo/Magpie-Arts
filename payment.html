@@ -28,21 +28,54 @@
   p {
     font-size: 1.1rem;
   }
-  button {
+  .pay-now-btn {
+    display: inline-block;
     background: #3c59ff;
     color: #fff;
     padding: 12px 25px;
     border: none;
     border-radius: 10px;
     font-size: 1.2rem;
+    font-weight: bold;
     cursor: pointer;
-    margin-top: 20px;
+    margin-top: 16px;
+    user-select: none;
+    width: 100%;
+    max-width: 300px;
+    text-decoration: none;
+    box-sizing: border-box;
+  }
+  .pay-now-btn:hover {
+    background: #2c46d8;
+    text-decoration: none;
+  }
+  .pay-now-btn:focus {
+    outline: 3px solid #2a43c6;
+  }
+  .payment-link-under {
+    margin-top: 10px;
+    font-size: 0.95rem;
+    color: #555;
+    word-break: break-all;
+  }
+  .confirm-btn {
+    background: #1f8a4c;
+    color: #fff;
+    padding: 11px 22px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.05rem;
+    cursor: pointer;
+    margin-top: 18px;
     user-select: none;
     width: 100%;
     max-width: 300px;
   }
-  button:focus {
-    outline: 3px solid #2a43c6;
+  .confirm-btn:hover {
+    background: #186f3d;
+  }
+  .confirm-btn:focus {
+    outline: 3px solid #145c32;
   }
   #successMessage {
     display: none;
@@ -69,11 +102,17 @@
 </head>
 <body>
   <h1>Complete Your Payment</h1>
-  <p>Please scan the QR code below or use the payment link with your UPI app:</p>
+  <p>Please scan the QR code below or tap Pay Now to open your UPI app:</p>
   <img id="qrCode" src="" alt="UPI QR Code" width="200" height="200" />
-  <p><a id="paymentLink" href="" target="_blank" rel="noopener noreferrer"></a></p>
   <p><strong>Amount to pay: ₹<span id="amountDisplay"></span></strong></p>
-  <button id="confirmPaymentBtn" aria-label="Confirm payment completed">I Have Completed Payment</button>
+
+  <a id="payNowBtn" class="pay-now-btn" href="" aria-label="Pay now with UPI app">Pay Now</a>
+  <div class="payment-link-under">
+    Payment ID / Link: <a id="paymentLink" href=""></a>
+  </div>
+
+  <button id="confirmPaymentBtn" class="confirm-btn" aria-label="Confirm payment completed">I Have Completed Payment</button>
+
   <div id="successMessage" role="alert" aria-live="assertive">
     <h2>Thank you for your order!</h2>
     <p>Your payment is confirmed.</p>
@@ -81,17 +120,20 @@
     <p><a href="https://magpieartsinfo.github.io/Magpie-Arts/index.html">Return to homepage</a></p>
   </div>
 <script>
-  const UPI_ID = "jaymistryfeb-1@okhdfcbank";
+  const UPI_ID = "jaymistryfeb@oksbi";
   const BUSINESS_NAME = "MAGPIE ARTS";
   const qrCodeImg = document.getElementById('qrCode');
+  const payNowBtn = document.getElementById('payNowBtn');
   const paymentLink = document.getElementById('paymentLink');
   const amountDisplay = document.getElementById('amountDisplay');
   const confirmBtn = document.getElementById('confirmPaymentBtn');
   const successMsg = document.getElementById('successMessage');
   const orderIdDisplay = document.getElementById('orderIdDisplay');
+
   // Retrieve payment info saved by checkout page
   const orderId = sessionStorage.getItem('paymentOrderId');
   const amount = sessionStorage.getItem('paymentAmount');
+
   if (!orderId || !amount) {
     alert("Payment information not found. Redirecting to checkout.");
     window.location.href = 'https://magpieartsinfo.github.io/Magpie-Arts/checkout.html';
@@ -99,14 +141,17 @@
     amountDisplay.textContent = amount;
     // Build UPI payment URL
     const paymentUrl = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(BUSINESS_NAME)}&am=${encodeURIComponent(amount)}&cu=INR`;
+    payNowBtn.href = paymentUrl;
     paymentLink.href = paymentUrl;
-    paymentLink.textContent = paymentUrl;
+    paymentLink.textContent = UPI_ID;
     // Generate QR code using qrserver.com
     qrCodeImg.src = 'https://api.qrserver.com/v1/create-qr-code/?data=' + encodeURIComponent(paymentUrl) + '&size=200x200';
     orderIdDisplay.textContent = orderId;
   }
+
   confirmBtn.addEventListener('click', () => {
     confirmBtn.style.display = 'none';
+    payNowBtn.style.display = 'none';
     successMsg.style.display = 'block';
     // Clear payment info after confirmation
     sessionStorage.removeItem('paymentOrderId');
