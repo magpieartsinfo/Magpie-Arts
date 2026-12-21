@@ -867,8 +867,8 @@
     <ul>
       <li><a href="#" onclick="menuFilter('All');return false;">Paint By Number</a></li>
       <li><a href="#" onclick="menuFilter('Custom');return false;">Custom Kit</a></li>
-      <li><a href="#" onclick="menuFilter('Devotion/Spiritual');return false;">Devotion/Spiritual</a></li>
       <li><a href="#" onclick="menuFilter('Scenery/Wonders');return false;">Scenery/Wonders</a></li>
+      <li><a href="#" onclick="menuFilter('Devotion/Spiritual');return false;">Devotion/Spiritual</a></li>
       <li><a href="https://magpieartsinfo.github.io/Magpie-Arts/yarn-bags.html" onclick="closeMenu();">Yarn Bags</a></li>
       <li><a href="#" id="menuOrderLookup">Order Lookup</a></li>
       <li><a href="https://magpieartsinfo.github.io/Magpie-Arts/cart.html" onclick="closeMenu();">Cart</a></li>
@@ -915,8 +915,8 @@
   <nav>
     <a href="#" onclick="filterCategory('All', this)">Paint By Number Kit</a>
     <a href="#" onclick="filterCategory('Custom', this)">Custom Kit</a>
-    <a href="#" onclick="filterCategory('Devotion/Spiritual', this)">Devotion/Spiritual</a>
     <a href="#" onclick="filterCategory('Scenery/Wonders', this)">Scenery/Wonders</a>
+    <a href="#" onclick="filterCategory('Devotion/Spiritual', this)">Devotion/Spiritual</a>
     <a href="https://magpieartsinfo.github.io/Magpie-Arts/yarn-bags.html" class="yarn-bags-link">Yarn Bags</a>
     <a id="wishlist-link" title="Wishlist" onclick="toggleWishlistModal()">❤ Wishlist</a>
   </nav>
@@ -1049,11 +1049,25 @@
 
       let filteredProducts;
       if (currentCategory === 'All') {
-        let customKitProduct = products.find(p => p.isCustomKit);
-        let notCustomKit = products.filter(p => !p.isCustomKit);
-        filteredProducts = [];
-        if (customKitProduct) filteredProducts.push(customKitProduct);
-        filteredProducts = filteredProducts.concat(notCustomKit);
+        const customKitProducts = products.filter(p => p.isCustomKit || p.category === 'Custom');
+        const sceneryProducts = products.filter(
+          p => !customKitProducts.includes(p) && p.category === 'Scenery/Wonders'
+        );
+        const devotionProducts = products.filter(
+          p => !customKitProducts.includes(p) && p.category === 'Devotion/Spiritual'
+        );
+        const remainingProducts = products.filter(
+          p =>
+            !customKitProducts.includes(p) &&
+            !sceneryProducts.includes(p) &&
+            !devotionProducts.includes(p)
+        );
+        filteredProducts = [
+          ...customKitProducts,
+          ...sceneryProducts,
+          ...devotionProducts,
+          ...remainingProducts
+        ];
       } else {
         filteredProducts = products.filter(p => p.category === currentCategory);
       }
@@ -1324,8 +1338,8 @@
       const categoryMap = {
         'paint': { nav: 'Paint By Number Kit', cat: 'All' },
         'custom': { nav: 'Custom Kit', cat: 'Custom' },
-        'devotion': { nav: 'Devotion/Spiritual', cat: 'Devotion/Spiritual' },
-        'scenery': { nav: 'Scenery/Wonders', cat: 'Scenery/Wonders' }
+        'scenery': { nav: 'Scenery/Wonders', cat: 'Scenery/Wonders' },
+        'devotion': { nav: 'Devotion/Spiritual', cat: 'Devotion/Spiritual' }
       };
 
       const selection = categoryMap[hash] || { nav: 'Paint By Number Kit', cat: 'All' };
