@@ -152,6 +152,7 @@
       gap: 26px;
       font-family: Arial, sans-serif;
       flex-wrap: wrap;
+      align-items: center;
     }
 
     nav a {
@@ -163,13 +164,27 @@
       border-radius: 14px;
       cursor: pointer;
       user-select: none;
-      transition: background-color 0.3s ease;
+      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
       white-space: nowrap;
     }
 
     nav a.active, nav a:hover {
       background-color: #e4f3ff;
       color: #2a72ea;
+    }
+
+    /* Distinct Warm Cream / Espresso / Terracotta Frame for Yarn Bags */
+    nav a.yarn-bags-link {
+      background-color: #FAF5EF;
+      color: #4A3222;
+      border: 2px solid #B5656A;
+      box-shadow: 0 3px 10px rgba(181, 101, 106, 0.18);
+    }
+
+    nav a.yarn-bags-link:hover {
+      background-color: #B5656A;
+      color: #FFFFFF;
+      border-color: #6E1F3A;
     }
 
     nav #wishlist-link {
@@ -710,6 +725,10 @@
         border-radius: 10px;
       }
 
+      nav a.yarn-bags-link {
+        padding: 4px 9px;
+      }
+
       nav #wishlist-link {
         font-size: 0.85rem !important;
         margin-left: 0;
@@ -850,6 +869,7 @@
       <li><a href="#" onclick="menuFilter('Custom');return false;">Custom Kit</a></li>
       <li><a href="#" onclick="menuFilter('Devotion/Spiritual');return false;">Devotion/Spiritual</a></li>
       <li><a href="#" onclick="menuFilter('Scenery/Wonders');return false;">Scenery/Wonders</a></li>
+      <li><a href="https://magpieartsinfo.github.io/Magpie-Arts/yarn-bags.html" onclick="closeMenu();">Yarn Bags</a></li>
       <li><a href="#" id="menuOrderLookup">Order Lookup</a></li>
       <li><a href="https://magpieartsinfo.github.io/Magpie-Arts/cart.html" onclick="closeMenu();">Cart</a></li>
       <li style="color:#7080a3;font-weight:400;font-size:.95rem;margin-top:30px;">&copy; 2025 Magpie Arts</li>
@@ -897,6 +917,7 @@
     <a href="#" onclick="filterCategory('Custom', this)">Custom Kit</a>
     <a href="#" onclick="filterCategory('Devotion/Spiritual', this)">Devotion/Spiritual</a>
     <a href="#" onclick="filterCategory('Scenery/Wonders', this)">Scenery/Wonders</a>
+    <a href="https://magpieartsinfo.github.io/Magpie-Arts/yarn-bags.html" class="yarn-bags-link">Yarn Bags</a>
     <a id="wishlist-link" title="Wishlist" onclick="toggleWishlistModal()">❤ Wishlist</a>
   </nav>
 
