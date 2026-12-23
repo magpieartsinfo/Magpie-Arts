@@ -236,6 +236,108 @@
       }
     }
 
+    /* Featured Products Strip on Home Page */
+    .home-featured-section {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto 2rem auto;
+      padding: 0 12px;
+    }
+
+    .home-featured-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding: 0 4px;
+    }
+
+    .home-featured-header h2 {
+      margin: 0;
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 1.25rem;
+      color: #174197;
+    }
+
+    .home-featured-viewall {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #154ea4;
+      text-decoration: none;
+      background: #e8f0fd;
+      padding: 6px 14px;
+      border-radius: 10px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .home-featured-viewall:hover {
+      background: #b6d8fe;
+      color: #1740ae;
+    }
+
+    .home-products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .home-product-card {
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 6px 26px #d7e0f7cc;
+      padding: 14px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #222;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .home-product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 11px 36px #6ea3fc66;
+    }
+
+    .home-product-img-wrap {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: #e7f3fa;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .home-product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .home-product-card:hover .home-product-img-wrap img {
+      transform: scale(1.06);
+    }
+
+    .home-product-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #264a8b;
+      text-align: center;
+      margin-bottom: 4px;
+      line-height: 1.25;
+      min-height: 2.5em;
+    }
+
+    .home-product-price {
+      font-family: Arial, sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #1c3a92;
+      text-align: center;
+    }
+
     /* Continuous seamless portrait video strip */
     .banner-box.video-banner {
       width: 100%;
@@ -625,6 +727,30 @@
     }
 
     /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .home-products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .home-featured-header h2 {
+        font-size: 1.05rem;
+      }
+
+      .home-product-card {
+        border-radius: 16px;
+        padding: 10px 10px 12px;
+      }
+
+      .home-product-title {
+        font-size: 0.9rem;
+      }
+
+      .home-product-price {
+        font-size: 0.8rem;
+      }
+    }
+
     @media (min-width: 768px) {
       .header-bar {
         min-height: 160px;
@@ -799,8 +925,9 @@
     <ul>
       <li><a href="#" id="menuPaintByNumber">Paint By Number</a></li>
       <li><a href="#" id="menuCustom">Custom Kit</a></li>
-      <li><a href="#" id="menuDevotion">Devotion/Spiritual</a></li>
       <li><a href="#" id="menuScenery">Scenery/Wonders</a></li>
+      <li><a href="#" id="menuDevotion">Devotion/Spiritual</a></li>
+      <li><a href="#" id="menuYarnBags">Yarn Bags</a></li>
       <li><a href="#" id="menuCart">Cart</a></li>
       <li><a href="#" id="menuOrderLookup">My Orders</a></li>
       <li><footer>© 2025 Magpie Arts</footer></li>
@@ -843,6 +970,17 @@
       </div>
     </div>
   </div>
+
+  <section class="home-featured-section" aria-label="Featured PIE Kits">
+    <div class="home-featured-header">
+      <h2>Featured Kits</h2>
+      <a href="https://magpieartsinfo.github.io/Magpie-Arts/shop.html" class="home-featured-viewall">View All →</a>
+    </div>
+    <div class="home-products-grid" id="homeProductsGrid">
+      <p style="grid-column:1 / -1; text-align:center; color:#475569;">Loading products...</p>
+    </div>
+  </section>
+
   <div class="banner-box video-banner" aria-label="Secondary video banner carousel">
     <div class="carousel-wrapper video-carousel">
       <div class="video-track">
@@ -1018,14 +1156,19 @@
       window.location.href = 'https://magpieartsinfo.github.io/Magpie-Arts/shop.html#custom';
       closeMenu();
     });
+    document.getElementById('menuScenery').addEventListener('click', e => {
+      e.preventDefault();
+      window.location.href = 'https://magpieartsinfo.github.io/Magpie-Arts/shop.html#scenery';
+      closeMenu();
+    });
     document.getElementById('menuDevotion').addEventListener('click', e => {
       e.preventDefault();
       window.location.href = 'https://magpieartsinfo.github.io/Magpie-Arts/shop.html#devotion';
       closeMenu();
     });
-    document.getElementById('menuScenery').addEventListener('click', e => {
+    document.getElementById('menuYarnBags').addEventListener('click', e => {
       e.preventDefault();
-      window.location.href = 'https://magpieartsinfo.github.io/Magpie-Arts/shop.html#scenery';
+      window.location.href = 'https://magpieartsinfo.github.io/Magpie-Arts/yarn-bags.html';
       closeMenu();
     });
     document.getElementById('menuCart').addEventListener('click', e => {
@@ -1033,6 +1176,44 @@
       window.location.href = 'https://magpieartsinfo.github.io/Magpie-Arts/cart.html';
       closeMenu();
     });
+
+    async function loadHomeFeaturedProducts() {
+      const grid = document.getElementById('homeProductsGrid');
+      if (!grid) return;
+
+      try {
+        const res = await fetch('https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/products.json?v=' + Date.now());
+        if (!res.ok) throw new Error('Failed to load products');
+        const allProducts = await res.json();
+
+        const custom = allProducts.filter(p => p.isCustomKit || p.category === 'Custom');
+        const scenery = allProducts.filter(p => !custom.includes(p) && p.category === 'Scenery/Wonders');
+        const devotion = allProducts.filter(p => !custom.includes(p) && p.category === 'Devotion/Spiritual');
+        const rest = allProducts.filter(p => !custom.includes(p) && !scenery.includes(p) && !devotion.includes(p));
+
+        const featured = [...custom, ...scenery, ...devotion, ...rest].slice(0, 4);
+
+        grid.innerHTML = featured.map(prod => {
+          const prices = [prod.priceS1C16, prod.priceS1C20, prod.priceS2C20, prod.priceS2C24]
+            .filter(p => typeof p === 'number' && p > 0);
+          const minPrice = prices.length ? `Starting at Rs. ${Math.min(...prices).toLocaleString('en-IN')}` : '';
+
+          return `
+            <a class="home-product-card" href="https://magpieartsinfo.github.io/Magpie-Arts/shop.html">
+              <div class="home-product-img-wrap">
+                <img src="${prod.image}" alt="${prod.title}" loading="lazy" />
+              </div>
+              <div class="home-product-title">${prod.title}</div>
+              <div class="home-product-price">${minPrice}</div>
+            </a>
+          `;
+        }).join('');
+      } catch (err) {
+        grid.innerHTML = `<p style="grid-column:1 / -1; text-align:center; color:#475569;"><a href="https://magpieartsinfo.github.io/Magpie-Arts/shop.html" style="color:#154ea4;font-weight:700;">Browse all products in the Shop →</a></p>`;
+      }
+    }
+
+    loadHomeFeaturedProducts();
 
     const orderLookupModal = document.getElementById('orderLookupModal');
     const menuOrderLookupBtn = document.getElementById('menuOrderLookup');
