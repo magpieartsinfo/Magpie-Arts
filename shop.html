@@ -164,27 +164,32 @@
       border-radius: 14px;
       cursor: pointer;
       user-select: none;
-      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+      transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
       white-space: nowrap;
     }
 
-    nav a.active, nav a:hover {
-      background-color: #e4f3ff;
-      color: #2a72ea;
+    nav a:hover {
+      background-color: #dbeafe;
+      color: #1d4ed8;
     }
 
-    /* Distinct Warm Cream / Espresso / Terracotta Frame for Yarn Bags */
+    nav a.active {
+      background-color: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    }
+
+    /* Warm Cream / Espresso Pill for Yarn Bags (borderless) */
     nav a.yarn-bags-link {
       background-color: #FAF5EF;
       color: #4A3222;
-      border: 2px solid #B5656A;
-      box-shadow: 0 3px 10px rgba(181, 101, 106, 0.18);
+      border: none;
+      box-shadow: none;
     }
 
     nav a.yarn-bags-link:hover {
       background-color: #B5656A;
       color: #FFFFFF;
-      border-color: #6E1F3A;
     }
 
     nav #wishlist-link {
@@ -726,7 +731,7 @@
       }
 
       nav a.yarn-bags-link {
-        padding: 4px 9px;
+        padding: 5px 9px;
       }
 
       nav #wishlist-link {
