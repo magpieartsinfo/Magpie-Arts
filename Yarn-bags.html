@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Handmade T-Shirt Yarn Bags | Magpie Arts</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Shop handmade crochet T-shirt yarn bags, backpacks, sling purses, and bucket bags by Magpie Arts." />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Roboto+Serif:opsz,wght@8..144,600;8..144,700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+  :root {
+      --yarn-bg: #FDF9EC;          /* Soft off-white yellow background */
+      --yarn-card: #FFFFFF;        /* Clean white product cards */
+      --yarn-border: #EAE0C8;      /* Subtle warm beige-yellow border */
+      --yarn-heading: #4A3728;     /* Warm dark brown text */
+      --yarn-text: #73604F;        /* Muted earthy brown */
+      --yarn-accent: #C08B5C;      /* Soft caramel/terracotta accent */
+      --yarn-accent-hover: #8C5A32;/* Deeper warm brown on hover */
+      --yarn-badge-green: #4A6B53; /* Handmade badge */
+    }
+
+    body {
+      font-family: 'Candara', Arial, sans-serif;
+      background: var(--yarn-bg);
+      margin: 0;
+      padding: 16px 20px 50px;
+      color: var(--yarn-heading);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    .header-bar {
+      background: linear-gradient(90deg, #F7EED3 0%, #FDF9EC 50%, #F4E6C1 100%);
+      min-height: 150px;
+      border-radius: 32px 0 32px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: 0 8px 26px rgba(74, 55, 40, 0.08);
+      border: 1px solid var(--yarn-border);
+      padding: 0 80px;
+    }
+
+    .brand-center {
+      text-align: center;
+      user-select: none;
+    }
+
+    .brand-center h1 {
+      font-family: 'Roboto Serif', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--yarn-heading);
+      letter-spacing: -0.5px;
+      margin-bottom: 4px;
+    }
+
+    .brand-center p {
+      font-size: 0.95rem;
+      color: var(--yarn-text);
+      font-weight: 600;
+    }
+
+    .home-icon-link,
+    .menu-icon {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 1px solid var(--yarn-border);
+      box-shadow: 0 4px 14px rgba(74, 50, 34, 0.12);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.25s, transform 0.2s;
+      text-decoration: none;
+      z-index: 12;
+    }
+
+    .home-icon-link {
+      left: 24px;
+      padding: 12px;
+    }
+
+    .menu-icon {
+      right: 24px;
+      padding: 8px;
+    }
+
+    .home-icon-link:hover,
+    .menu-icon:hover {
+      background: #F3E8DC;
+    }
+
+    .home-icon-link img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    nav {
+      margin-top: 18px;
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      font-family: Arial, sans-serif;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    nav a {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--yarn-heading);
+      text-decoration: none;
+      padding: 8px 18px;
+      border-radius: 14px;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+      white-space: nowrap;
+    }
+
+    nav a:hover {
+      background-color: #EFE1D2;
+      color: var(--yarn-accent-hover);
+    }
+
+    nav a.active {
+      background-color: var(--yarn-accent);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(181, 101, 106, 0.35);
+    }
+
+    nav a.pie-kits-link {
+      background-color: #e8f0fd;
+      color: #154ea4;
+    }
+
+    nav a.pie-kits-link:hover {
+      background-color: #2563eb;
+      color: #FFFFFF;
+    }
+
+    nav #wishlist-link {
+      color: var(--yarn-accent-hover) !important;
+      font-size: 1.15rem;
+    }
+
+    .shop-container {
+      max-width: 1320px;
+      margin: 30px auto 0 auto;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 24px 26px;
+      justify-items: center;
+    }
+
+    .product-card {
+      background: var(--yarn-card);
+      border: 1px solid var(--yarn-border);
+      border-radius: 22px;
+      box-shadow: 0 6px 24px rgba(74, 50, 34, 0.08);
+      width: 100%;
+      max-width: 290px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      padding: 16px 16px 18px;
+      transition: box-shadow 0.25s ease, transform 0.25s ease;
+      user-select: none;
+    }
+
+    .product-card:hover {
+      box-shadow: 0 12px 32px rgba(74, 50, 34, 0.16);
+      transform: translateY(-4px);
+    }
+
+    .badge-handmade {
+      position: absolute;
+      top: 24px;
+      left: 24px;
+      background: var(--yarn-badge-green);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      z-index: 15;
+      letter-spacing: 0.3px;
+    }
+
+    .product-img-window {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: #F3E8DC;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .product-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 16px;
+      transition: transform 0.4s ease;
+    }
+
+    .product-card:hover .product-img {
+      transform: scale(1.06);
+    }
+
+    .product-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--yarn-heading);
+      text-align: center;
+      margin-bottom: 4px;
+      min-height: 2.6em;
+      line-height: 1.25;
+    }
+
+    .product-category-label {
+      font-size: 0.85rem;
+      color: var(--yarn-text);
+      margin-bottom: 6px;
+    }
+
+    .product-price {
+      font-family: Arial, sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--yarn-accent-hover);
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .order-wa-btn {
+      width: 100%;
+      padding: 9px 14px;
+      border: none;
+      border-radius: 12px;
+      background: var(--yarn-accent);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      transition: background 0.2s;
+    }
+
+    .order-wa-btn:hover {
+      background: var(--yarn-accent-hover);
+    }
+
+    .wishlist-heart {
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      font-size: 1.6rem;
+      color: #FAF5EF;
+      -webkit-text-stroke: 1.4px #6F5A4B;
+      cursor: pointer;
+      transition: color 0.2s, transform 0.15s;
+      z-index: 22;
+    }
+
+    .wishlist-heart:hover,
+    .wishlist-heart.wishlisted {
+      color: var(--yarn-accent-hover);
+      -webkit-text-stroke: 1.4px var(--yarn-accent-hover);
+      transform: scale(1.1);
+    }
+
+    #wishlistModal {
+      position: fixed;
+      top: 90px;
+      right: 20px;
+      width: 340px;
+      max-height: 500px;
+      background: #FFFFFF;
+      border: 1px solid var(--yarn-border);
+      box-shadow: 0 12px 40px rgba(74, 50, 34, 0.2);
+      border-radius: 20px;
+      overflow-y: auto;
+      padding: 20px;
+      z-index: 1999;
+      display: none;
+    }
+
+    #wishlistModal h2 {
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 14px;
+      color: var(--yarn-heading);
+      font-size: 1.3rem;
+    }
+
+    .wishlist-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 12px;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .wishlist-item img {
+      width: 52px;
+      height: 68px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .wish-title {
+      flex-grow: 1;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--yarn-heading);
+    }
+
+    .remove-wish {
+      font-size: 1.4rem;
+      color: var(--yarn-accent-hover);
+      cursor: pointer;
+      font-weight: 900;
+    }
+
+    .side-menu {
+      position: fixed;
+      top: 0;
+      right: -260px;
+      width: 240px;
+      height: 100vh;
+      background: #F3E8DC;
+      box-shadow: -2px 0 20px rgba(74, 50, 34, 0.16);
+      padding: 48px 0 24px 0;
+      z-index: 2000;
+      transition: right 0.3s cubic-bezier(.77,0,.175,1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .side-menu.open {
+      right: 0;
+    }
+
+    .side-menu ul {
+      padding: 0 0 0 26px;
+      list-style: none;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--yarn-heading);
+    }
+
+    .side-menu ul li {
+      margin-bottom: 24px;
+    }
+
+    .side-menu ul li a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .menu-overlay {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(74, 50, 34, 0.25);
+      z-index: 1999;
+      display: none;
+    }
+
+    .menu-overlay.open {
+      display: block;
+    }
+
+    .footer-contact {
+      background: #4A3222;
+      color: #F3E8DC;
+      padding: 30px 15px 20px;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      margin-top: 40px;
+      border-radius: 24px 24px 0 0;
+    }
+
+    .footer-contact p {
+      margin: 8px 0;
+      font-size: 0.98rem;
+      line-height: 1.5;
+    }
+
+    .footer-contact a {
+      color: #FAF5EF;
+      text-decoration: underline;
+    }
+
+    .policy-links {
+      margin-top: 10px;
+      line-height: 1.8;
+    }
+
+    .policy-links a {
+      margin: 0 6px;
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .social-icons img {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      padding: 4px;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 8px 10px 40px;
+      }
+
+      .header-bar {
+        min-height: 86px;
+        border-radius: 18px;
+        padding: 10px 56px;
+      }
+
+      .brand-center h1 {
+        font-size: 1.25rem;
+      }
+
+      .brand-center p {
+        font-size: 0.78rem;
+      }
+
+      .home-icon-link,
+      .menu-icon {
+        width: 38px;
+        height: 38px;
+        padding: 7px;
+      }
+
+      .home-icon-link {
+        left: 10px;
+      }
+
+      .menu-icon {
+        right: 10px;
+      }
+
+      nav {
+        gap: 6px;
+        margin-top: 10px;
+      }
+
+      nav a {
+        font-size: 0.8rem;
+        padding: 6px 10px;
+        border-radius: 10px;
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .product-card {
+        padding: 10px 10px 12px;
+        border-radius: 16px;
+      }
+
+      .badge-handmade {
+        top: 16px;
+        left: 16px;
+        font-size: 0.62rem;
+        padding: 2px 6px;
+      }
+
+      .wishlist-heart {
+        top: 14px;
+        right: 14px;
+        font-size: 1.25rem;
+      }
+
+      .product-title {
+        font-size: 0.9rem;
+      }
+
+      .product-category-label {
+        font-size: 0.72rem;
+      }
+
+      .product-price {
+        font-size: 0.88rem;
+      }
+
+      .order-wa-btn {
+        font-size: 0.78rem;
+        padding: 7px 10px;
+      }
+
+      #wishlistModal {
+        top: 70px;
+        right: 10px;
+        left: 10px;
+        width: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="sideMenu" class="side-menu">
+    <ul>
+      <li><a href="https://magpieartsinfo.github.io/Magpie-Arts/index.html">Home</a></li>
+      <li><a href="https://magpieartsinfo.github.io/Magpie-Arts/shop.html">PIE Kits Shop</a></li>
+      <li><a href="#" onclick="menuFilter('All');return false;">All Yarn Bags</a></li>
+      <li><a href="#" onclick="menuFilter('Backpacks');return false;">Backpacks</a></li>
+      <li><a href="#" onclick="menuFilter('Sling & Purses');return false;">Sling &amp; Purses</a></li>
+      <li><a href="#" onclick="menuFilter('Bucket Bags');return false;">Bucket Bags</a></li>
+      <li><a href="https://magpieartsinfo.github.io/Magpie-Arts/cart.html">Cart</a></li>
+      <li style="color:#6F5A4B;font-weight:400;font-size:.9rem;margin-top:30px;">&copy; 2026 Magpie Arts</li>
+    </ul>
+  </div>
+  <div id="menuOverlay" class="menu-overlay" onclick="closeMenu()"></div>
+
+  <div class="header-bar">
+    <a href="https://magpieartsinfo.github.io/Magpie-Arts/index.html" class="home-icon-link" title="Home" aria-label="Home">
+      <img src="https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/SVG/home.svg" alt="Home" />
+    </a>
+    <div class="brand-center">
+      <h1>Handmade T-Shirt Yarn Bags</h1>
+      <p>Crochet Backpacks, Sling Purses &amp; Bucket Bags</p>
+    </div>
+    <span class="menu-icon" role="button" aria-label="Menu" tabindex="0" onclick="openMenu()">
+      <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
+        <rect x="2" y="2" width="15" height="15" rx="6" fill="#4A3222"/>
+        <rect x="19" y="2" width="15" height="15" rx="6" fill="#B5656A"/>
+        <rect x="2" y="19" width="15" height="15" rx="6" fill="#4A3222"/>
+        <rect x="19" y="19" width="15" height="15" rx="6" fill="#4A3222"/>
+      </svg>
+    </span>
+  </div>
+
+  <nav>
+    <a href="#" class="active" onclick="filterCategory('All', this); return false;">All Yarn Bags</a>
+    <a href="#" onclick="filterCategory('Backpacks', this); return false;">Backpacks</a>
+    <a href="#" onclick="filterCategory('Sling & Purses', this); return false;">Sling &amp; Purses</a>
+    <a href="#" onclick="filterCategory('Bucket Bags', this); return false;">Bucket Bags</a>
+    <a href="https://magpieartsinfo.github.io/Magpie-Arts/shop.html" class="pie-kits-link">PIE Kits</a>
+    <a id="wishlist-link" title="Wishlist" onclick="toggleWishlistModal()">❤ Wishlist</a>
+  </nav>
+
+  <main class="shop-container">
+    <div class="products-grid" id="productsGrid"></div>
+  </main>
+
+  <div id="wishlistModal" role="dialog" aria-modal="true" aria-labelledby="wishlistTitle">
+    <h2 id="wishlistTitle">Your Saved Bags</h2>
+    <div id="wishlistItems"></div>
+  </div>
+
+  <footer class="footer-contact">
+    <p><strong>Contact Us</strong></p>
+    <p>
+      Phone: +91-8128136985 &nbsp;|&nbsp;
+      Email: <a href="mailto:magpieartsinfo@gmail.com">magpieartsinfo@gmail.com</a>
+    </p>
+    <p>Address: 285, Manmandir Residency, Ankleshwar, Gujarat-393001</p>
+    <div class="policy-links">
+      <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="return-policy.html">Return Policy</a>
+      <a href="refund-policy.html">Refund Policy</a>
+      <a href="shipping-policy.html">Shipping Policy</a>
+    </div>
+    <div class="social-icons">
+      <a href="https://api.whatsapp.com/send?phone=918128136985" target="_blank" aria-label="WhatsApp">
+        <img src="https://raw.githubusercontent.com/magpieartsinfo/magpiearts-assets/main/magpie-arts-site/images/whatsapp-icon.svg" alt="WhatsApp" />
+      </a>
+      <a href="https://www.instagram.com/magpiearts27?igsh=cWMxZ2UydWV3ZHdy" target="_blank" aria-label="Instagram">
+        <img src="https://raw.githubusercontent.com/magpieartsinfo/magpiearts-assets/main/magpie-arts-site/images/instagram-icon.svg" alt="Instagram" />
+      </a>
+      <a href="https://www.facebook.com/share/1QVHnxCqRB/" target="_blank" aria-label="Facebook">
+        <img src="https://raw.githubusercontent.com/magpieartsinfo/magpiearts-assets/main/magpie-arts-site/images/facebook-icon.svg" alt="Facebook" />
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    const FALLBACK_YARN_PRODUCTS = [
+      {
+        id: 'yb-burgundy-bucket',
+        title: 'Wine Burgundy Drawstring Bucket Bag',
+        category: 'Bucket Bags',
+        price: 899,
+        image: 'https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/images/yarn-bag-burgundy.jpg'
+      },
+      {
+        id: 'yb-cyan-purple-backpack',
+        title: 'Cyan & Purple T-Shirt Yarn Backpack',
+        category: 'Backpacks',
+        price: 1299,
+        image: 'https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/images/yarn-backpack-cyan.jpg'
+      },
+      {
+        id: 'yb-olive-black-clutch',
+        title: 'Olive & Black Braided Chain Sling',
+        category: 'Sling & Purses',
+        price: 999,
+        image: 'https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/images/yarn-sling-olive.jpg'
+      },
+      {
+        id: 'yb-pink-kids-backpack',
+        title: 'Hot Pink Kids Bow Crochet Backpack',
+        category: 'Backpacks',
+        price: 1099,
+        image: 'https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/images/yarn-backpack-pink.jpg'
+      },
+      {
+        id: 'yb-black-brown-backpack',
+        title: 'Black & Espresso T-Shirt Yarn Backpack',
+        category: 'Backpacks',
+        price: 1349,
+        image: 'https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/images/yarn-backpack-black-brown.jpg'
+      },
+      {
+        id: 'yb-bw-check-backpack',
+        title: 'Black & White Chunky Knit Backpack',
+        category: 'Backpacks',
+        price: 1299,
+        image: 'https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/images/yarn-backpack-bw.jpg'
+      },
+      {
+        id: 'yb-emerald-pearl-purse',
+        title: 'Emerald Green Pearl T-Shirt Yarn Purse',
+        category: 'Sling & Purses',
+        price: 949,
+        image: 'https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/images/yarn-purse-emerald.jpg'
+      },
+      {
+        id: 'yb-classic-black-sling',
+        title: 'Classic Black Braided Chain Sling Bag',
+        category: 'Sling & Purses',
+        price: 949,
+        image: 'https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/images/yarn-sling-black.jpg'
+      }
+    ];
+
+    let yarnProducts = [];
+    let yarnWishlist = JSON.parse(localStorage.getItem('yarnWishlist')) || [];
+    let currentCategory = 'All';
+
+    const productsGrid = document.getElementById('productsGrid');
+    const wishlistModal = document.getElementById('wishlistModal');
+    const wishlistItems = document.getElementById('wishlistItems');
+
+    async function loadYarnProducts() {
+      try {
+        const res = await fetch('https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/yarn-bags.json?v=' + Date.now());
+        if (!res.ok) throw new Error('No yarn-bags.json yet');
+        yarnProducts = await res.json();
+      } catch (e) {
+        yarnProducts = FALLBACK_YARN_PRODUCTS;
+      }
+      renderProducts();
+    }
+
+    function renderProducts() {
+      productsGrid.innerHTML = '';
+      const filtered = currentCategory === 'All'
+        ? yarnProducts
+        : yarnProducts.filter(p => p.category === currentCategory);
+
+      if (filtered.length === 0) {
+        productsGrid.innerHTML = '<p style="grid-column:1 / -1;text-align:center;color:#6F5A4B;font-size:1.1rem;">No bags in this category yet.</p>';
+        return;
+      }
+
+      filtered.forEach(prod => {
+        const isSaved = yarnWishlist.includes(prod.id);
+        const waText = encodeURIComponent(`Hi Magpie Arts! I want to order: ${prod.title} (Rs. ${prod.price})`);
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+          <span class="badge-handmade">Handmade</span>
+          <span class="wishlist-heart ${isSaved ? 'wishlisted' : ''}" title="Save bag" onclick="toggleWishlist(event, '${prod.id}')">❤</span>
+          <div class="product-img-window">
+            <img src="${prod.image}" alt="${prod.title}" class="product-img" loading="lazy" />
+          </div>
+          <div class="product-title">${prod.title}</div>
+          <div class="product-category-label">${prod.category}</div>
+          <div class="product-price">Rs. ${Number(prod.price).toLocaleString('en-IN')}</div>
+          <a class="order-wa-btn" href="https://api.whatsapp.com/send?phone=918128136985&text=${waText}" target="_blank" rel="noopener">Order on WhatsApp</a>
+        `;
+        productsGrid.appendChild(card);
+      });
+    }
+
+    function filterCategory(cat, el) {
+      currentCategory = cat;
+      document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+      if (el) el.classList.add('active');
+      renderProducts();
+    }
+
+    function toggleWishlist(e, id) {
+      e.stopPropagation();
+      if (yarnWishlist.includes(id)) {
+        yarnWishlist = yarnWishlist.filter(i => i !== id);
+      } else {
+        yarnWishlist.push(id);
+      }
+      localStorage.setItem('yarnWishlist', JSON.stringify(yarnWishlist));
+      renderProducts();
+      renderWishlist();
+    }
+
+    function toggleWishlistModal() {
+      if (wishlistModal.style.display === 'block') {
+        wishlistModal.style.display = 'none';
+      } else {
+        renderWishlist();
+        wishlistModal.style.display = 'block';
+      }
+    }
+
+    function renderWishlist() {
+      if (yarnWishlist.length === 0) {
+        wishlistItems.innerHTML = '<p style="text-align:center;color:#6F5A4B;">No saved bags yet.</p>';
+        return;
+      }
+      wishlistItems.innerHTML = yarnWishlist.map(id => {
+        const prod = yarnProducts.find(p => p.id === id);
+        if (!prod) return '';
+        return `
+          <div class="wishlist-item">
+            <img src="${prod.image}" alt="${prod.title}" />
+            <div class="wish-title">${prod.title}</div>
+            <div class="remove-wish" onclick="toggleWishlist(event, '${prod.id}')">&times;</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openMenu() {
+      document.getElementById('sideMenu').classList.add('open');
+      document.getElementById('menuOverlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMenu() {
+      document.getElementById('sideMenu').classList.remove('open');
+      document.getElementById('menuOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function menuFilter(cat) {
+      closeMenu();
+      const link = Array.from(document.querySelectorAll('nav a')).find(a =>
+        a.textContent.trim().toLowerCase().includes(cat.toLowerCase())
+      );
+      filterCategory(cat, link);
+    }
+
+    document.addEventListener('click', e => {
+      if (wishlistModal.style.display === 'block') {
+        if (!wishlistModal.contains(e.target) && !document.getElementById('wishlist-link').contains(e.target)) {
+          wishlistModal.style.display = 'none';
+        }
+      }
+    });
+
+    loadYarnProducts();
+  </script>
+</body>
+</html>
