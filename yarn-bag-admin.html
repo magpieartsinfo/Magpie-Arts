@@ -7,23 +7,26 @@
   <style>
     body {
       font-family: 'Candara', Arial, sans-serif;
-      background: #f5f9ff;
-      margin: 0; padding: 20px;
-      color: #222;
+      background: #FFFED6;
+      margin: 0;
+      padding: 20px;
+      color: #5C2B15;
     }
     h1 {
-      font-family: 'Roboto Serif', serif;
-      font-weight: 900; font-size: 2.3rem;
+      font-family: 'Roboto Serif', Georgia, serif;
+      font-weight: 700;
+      font-size: 2.2rem;
       margin-bottom: 1.2rem;
-      color: #253060;
+      color: #5C2B15;
     }
     .admin-container {
-      max-width: 900px;
+      max-width: 920px;
       margin: 0 auto;
-      background: #fff;
-      border-radius: 14px;
+      background: #FFFFFF;
+      border: 1px solid #FFE9C4;
+      border-radius: 18px;
       padding: 2rem;
-      box-shadow: 0 4px 25px rgba(100, 140, 255, 0.1);
+      box-shadow: 0 6px 24px rgba(74, 50, 34, 0.08);
     }
     form > div {
       margin-bottom: 1rem;
@@ -37,75 +40,66 @@
       display: block;
       margin-bottom: 0.4rem;
       font-weight: 700;
-      font-size: 1.05rem;
-      color: #0662b7;
+      font-size: 1.02rem;
+      color: #5C2B15;
     }
     input[type=text], input[type=number], select, textarea {
       width: 100%;
-      padding: 0.55rem 0.7rem;
+      padding: 0.6rem 0.75rem;
       font-size: 1rem;
-      border-radius: 8px;
-      border: 1.8px solid #a5c3f7;
+      border-radius: 10px;
+      border: 1.5px solid #E5CFAF;
       outline: none;
-      transition: border-color 0.25s;
       font-family: Arial, sans-serif;
       box-sizing: border-box;
+      background: #FFFDF7;
+      color: #5C2B15;
     }
-    input[type=text]:focus, input[type=number]:focus, select:focus, textarea:focus {
-      border-color: #2979ff;
-      box-shadow: 0 0 8px rgba(41,121,255,0.4);
+    input:focus, select:focus, textarea:focus {
+      border-color: #7A1A0D;
+      box-shadow: 0 0 0 3px rgba(122, 26, 13, 0.12);
     }
     textarea {
       resize: vertical;
-      min-height: 80px;
+      min-height: 76px;
     }
     button {
-      padding: 0.7rem 1.6rem;
-      background: #2979ff;
+      padding: 0.72rem 1.5rem;
+      background: #7A1A0D;
       border: none;
-      border-radius: 24px;
+      border-radius: 14px;
       font-weight: 700;
-      color: white;
-      font-size: 1rem;
+      color: #FFFFFF;
+      font-size: 0.98rem;
       cursor: pointer;
-      letter-spacing: 0.03em;
-      transition: background 0.3s ease;
-      margin-top: 0.5rem;
-      user-select: none;
+      transition: background 0.2s ease;
+      margin-top: 0.4rem;
     }
     button:hover {
-      background: #005ecb;
+      background: #8C5A32;
     }
     .toolbar {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 1.2rem;
+      margin-top: 1.4rem;
     }
-    .btn-download {
-      background: #28a745;
-    }
-    .btn-download:hover {
-      background: #218838;
-    }
-    .btn-import {
-      background: #5c6bc0;
-    }
-    .btn-import:hover {
-      background: #3f51b5;
-    }
+    .btn-download { background: #4A6B53; }
+    .btn-download:hover { background: #37523F; }
+    .btn-secondary { background: #5C2B15; }
+    .btn-secondary:hover { background: #4A3222; }
     .products-list {
-      margin-top: 2.5rem;
+      margin-top: 2.2rem;
     }
     .product-item {
-      border: 1.8px solid #d2e3fb;
-      border-radius: 14px;
-      padding: 1rem 1.5rem;
-      margin-bottom: 1.2rem;
+      border: 1.5px solid #FFE9C4;
+      border-radius: 16px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: #fafdff;
+      background: #FFFDF7;
       flex-wrap: wrap;
       gap: 12px;
     }
@@ -115,152 +109,177 @@
     }
     .product-title {
       font-weight: 700;
-      font-size: 1.25rem;
-      color: #1b3a8d;
+      font-size: 1.2rem;
+      color: #5C2B15;
       margin-bottom: 0.2rem;
-      word-break: break-word;
     }
     .product-desc {
-      color: #444;
-      font-size: 0.98rem;
-      margin-bottom: 0.4rem;
-      word-break: break-word;
+      color: #73604F;
+      font-size: 0.95rem;
+      margin-bottom: 0.35rem;
     }
     .product-meta {
-      font-size: 0.93rem;
-      color: #555;
+      font-size: 0.9rem;
+      color: #5C2B15;
       font-family: Arial, sans-serif;
       line-height: 1.5;
     }
     .product-thumb {
-      width: 96px;
-      height: 96px;
+      width: 84px;
+      height: 112px;
       object-fit: cover;
-      border-radius: 10px;
-      border: 1px solid #d2e3fb;
-      background: #eef4ff;
+      border-radius: 12px;
+      border: 1px solid #FFE9C4;
+      background: #FFE9C4;
     }
     .product-actions {
       display: flex;
-      align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-shrink: 0;
     }
     .product-actions button {
-      padding: 0.48rem 1.1rem;
-      border-radius: 14px;
-      font-weight: 600;
-      font-size: 0.95rem;
       margin-top: 0;
+      padding: 0.5rem 1rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
     }
-    .edit-btn {
-      background: #ffc107;
-      color: #2b2500;
-    }
-    .edit-btn:hover {
-      background: #e6ac00;
-    }
-    .delete-btn {
-      background: #e53935;
-      color: white;
-    }
-    .delete-btn:hover {
-      background: #b12622;
-    }
+    .edit-btn { background: #E9B44C; color: #2B1D0E; }
+    .delete-btn { background: #B53A2D; color: #FFFFFF; }
     @media (max-width: 700px) {
-      .row-2 {
-        grid-template-columns: 1fr;
-      }
-      .product-item {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .product-actions {
-        width: 100%;
-      }
-      .product-actions button {
-        flex: 1;
-        text-align: center;
-      }
+      .row-2 { grid-template-columns: 1fr; }
+      .product-actions { width: 100%; }
+      .product-actions button { flex: 1; }
     }
   </style>
 </head>
 <body>
   <div class="admin-container">
-    <h1>Yarn Bag Management</h1>
+    <h1>Yarn Bag Admin Panel</h1>
 
     <form id="productForm">
       <input type="hidden" id="productIndex" value="" />
 
-      <div>
-        <label for="titleInput">Product Title</label>
-        <input type="text" id="titleInput" required placeholder="e.g. Handmade T-Shirt Yarn Tote Bag" />
-      </div>
-
-      <div>
-        <label for="descInput">Description</label>
-        <textarea id="descInput" required placeholder="Enter product details, strap info, and highlights"></textarea>
-      </div>
-
       <div class="row-2">
         <div>
-          <label for="priceInput">Selling Price (Rs.)</label>
-          <input type="number" id="priceInput" min="0" required placeholder="e.g. 799" />
+          <label for="titleInput">Product Title</label>
+          <input type="text" id="titleInput" required placeholder="e.g. Wine Burgundy Drawstring Bucket Bag" />
         </div>
         <div>
-          <label for="mrpInput">MRP / Original Price (Rs. - optional)</label>
-          <input type="number" id="mrpInput" min="0" placeholder="e.g. 999" />
-        </div>
-      </div>
-
-      <div class="row-2">
-        <div>
-          <label for="colorInput">Color</label>
-          <input type="text" id="colorInput" placeholder="e.g. Sage Green / Custom" />
-        </div>
-        <div>
-          <label for="sizeInput">Size / Dimensions</label>
-          <input type="text" id="sizeInput" placeholder="e.g. 9 x 7 inches" />
-        </div>
-      </div>
-
-      <div class="row-2">
-        <div>
-          <label for="materialInput">Material</label>
-          <input type="text" id="materialInput" placeholder="e.g. Recycled T-Shirt Yarn" />
-        </div>
-        <div>
-          <label for="stockInput">Stock Status</label>
-          <select id="stockInput">
-            <option value="In Stock">In Stock</option>
-            <option value="Made to Order">Made to Order</option>
-            <option value="Low Stock">Low Stock</option>
-            <option value="Out of Stock">Out of Stock</option>
+          <label for="categoryInput">Category</label>
+          <select id="categoryInput" required>
+            <option value="Backpacks">Backpacks</option>
+            <option value="Sling & Purses">Sling &amp; Purses</option>
+            <option value="Bucket Bags">Bucket Bags</option>
           </select>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div>
+          <label for="priceInput">Price (Rs.)</label>
+          <input type="number" id="priceInput" min="0" required placeholder="e.g. 899" />
+        </div>
+        <div>
+          <label for="mrpInput">MRP (Rs. - optional)</label>
+          <input type="number" id="mrpInput" min="0" placeholder="e.g. 1099" />
         </div>
       </div>
 
       <div>
         <label for="imageInput">Image URL or Path</label>
-        <input type="text" id="imageInput" required placeholder="e.g. images/yarn-bag-1.jpg or https://..." />
+        <input type="text" id="imageInput" required placeholder="https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/images/..." />
+      </div>
+
+      <div>
+        <label for="descInput">Description (optional)</label>
+        <textarea id="descInput" placeholder="Short details about the bag, strap, or yarn"></textarea>
+      </div>
+
+      <div class="row-2">
+        <div>
+          <label for="colorInput">Color (optional)</label>
+          <input type="text" id="colorInput" placeholder="e.g. Burgundy" />
+        </div>
+        <div>
+          <label for="sizeInput">Size / Dimensions (optional)</label>
+          <input type="text" id="sizeInput" placeholder="e.g. 9 x 7 inches" />
+        </div>
       </div>
 
       <button type="submit" id="submitBtn">Add Yarn Bag</button>
     </form>
 
     <div class="toolbar">
-      <button type="button" id="downloadJsonBtn" class="btn-download">Download Yarn Bags JSON</button>
-      <button type="button" id="importJsonBtn" class="btn-import">Import Existing JSON</button>
+      <button type="button" id="downloadJsonBtn" class="btn-download">Download yarn-bags.json</button>
+      <button type="button" id="loadDefaultsBtn" class="btn-secondary">Load Starter Bags</button>
+      <button type="button" id="importJsonBtn" class="btn-secondary">Import yarn-bags.json</button>
       <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;" />
     </div>
 
-    <div class="products-list" id="productsList">
-      <!-- Yarn bag items appear here -->
-    </div>
+    <div class="products-list" id="productsList"></div>
   </div>
 
   <script>
     const STORAGE_KEY = 'magpieYarnBags';
+    const STARTER_BAGS = [
+      {
+        id: 'yb-burgundy-bucket',
+        title: 'Wine Burgundy Drawstring Bucket Bag',
+        category: 'Bucket Bags',
+        price: 899,
+        image: 'https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/images/yarn-bag-burgundy.jpg'
+      },
+      {
+        id: 'yb-cyan-purple-backpack',
+        title: 'Cyan & Purple T-Shirt Yarn Backpack',
+        category: 'Backpacks',
+        price: 1299,
+        image: 'https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/images/yarn-backpack-cyan.jpg'
+      },
+      {
+        id: 'yb-olive-black-clutch',
+        title: 'Olive & Black Braided Chain Sling',
+        category: 'Sling & Purses',
+        price: 999,
+        image: 'https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/images/yarn-sling-olive.jpg'
+      },
+      {
+        id: 'yb-pink-kids-backpack',
+        title: 'Hot Pink Kids Bow Crochet Backpack',
+        category: 'Backpacks',
+        price: 1099,
+        image: 'https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/images/yarn-backpack-pink.jpg'
+      },
+      {
+        id: 'yb-black-brown-backpack',
+        title: 'Black & Espresso T-Shirt Yarn Backpack',
+        category: 'Backpacks',
+        price: 1349,
+        image: 'https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/images/yarn-backpack-black-brown.jpg'
+      },
+      {
+        id: 'yb-bw-check-backpack',
+        title: 'Black & White Chunky Knit Backpack',
+        category: 'Backpacks',
+        price: 1299,
+        image: 'https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/images/yarn-backpack-bw.jpg'
+      },
+      {
+        id: 'yb-emerald-pearl-purse',
+        title: 'Emerald Green Pearl T-Shirt Yarn Purse',
+        category: 'Sling & Purses',
+        price: 949,
+        image: 'https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/images/yarn-purse-emerald.jpg'
+      },
+      {
+        id: 'yb-classic-black-sling',
+        title: 'Classic Black Braided Chain Sling Bag',
+        category: 'Sling & Purses',
+        price: 949,
+        image: 'https://raw.githubusercontent.com/magpieartsinfo/Magpie-Arts/main/images/yarn-sling-black.jpg'
+      }
+    ];
+
     const form = document.getElementById('productForm');
     const productsList = document.getElementById('productsList');
     const submitBtn = document.getElementById('submitBtn');
@@ -271,34 +290,44 @@
       if (saved) {
         try {
           products = JSON.parse(saved);
-          renderProducts();
-        } catch (err) {
-          console.error('Could not parse saved yarn bags:', err);
+        } catch {
+          products = [];
         }
       }
+      if (!products.length) {
+        products = structuredClone(STARTER_BAGS);
+        saveProducts();
+      }
+      renderProducts();
     };
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const index = document.getElementById('productIndex').value;
+      const existing = index === '' ? null : products[parseInt(index, 10)];
 
-      const productData = {
-        id: index === '' ? Date.now().toString() : products[parseInt(index, 10)].id,
+      const item = {
+        id: existing ? existing.id : 'yb-' + Date.now(),
         title: document.getElementById('titleInput').value.trim(),
-        desc: document.getElementById('descInput').value.trim(),
+        category: document.getElementById('categoryInput').value,
         price: Number(document.getElementById('priceInput').value),
-        mrp: document.getElementById('mrpInput').value ? Number(document.getElementById('mrpInput').value) : null,
-        color: document.getElementById('colorInput').value.trim(),
-        size: document.getElementById('sizeInput').value.trim(),
-        material: document.getElementById('materialInput').value.trim(),
-        stock: document.getElementById('stockInput').value,
         image: document.getElementById('imageInput').value.trim()
       };
 
+      const mrpVal = document.getElementById('mrpInput').value;
+      const descVal = document.getElementById('descInput').value.trim();
+      const colorVal = document.getElementById('colorInput').value.trim();
+      const sizeVal = document.getElementById('sizeInput').value.trim();
+
+      if (mrpVal) item.mrp = Number(mrpVal);
+      if (descVal) item.desc = descVal;
+      if (colorVal) item.color = colorVal;
+      if (sizeVal) item.size = sizeVal;
+
       if (index === '') {
-        products.push(productData);
+        products.push(item);
       } else {
-        products[parseInt(index, 10)] = productData;
+        products[parseInt(index, 10)] = item;
       }
 
       saveProducts();
@@ -314,27 +343,24 @@
 
     function renderProducts() {
       productsList.innerHTML = '';
-      if (products.length === 0) {
-        productsList.innerHTML = '<p style="color:#666;">No yarn bags added yet.</p>';
+      if (!products.length) {
+        productsList.innerHTML = '<p style="color:#73604F;">No yarn bags in list.</p>';
         return;
       }
 
       products.forEach((prod, i) => {
-        const prodElem = document.createElement('div');
-        prodElem.className = 'product-item';
-
-        const mrpText = prod.mrp ? ` <span style="text-decoration:line-through; color:#888;">Rs. ${prod.mrp.toLocaleString()}</span>` : '';
-
-        prodElem.innerHTML = `
+        const el = document.createElement('div');
+        el.className = 'product-item';
+        const mrpHtml = prod.mrp ? ` <span style="text-decoration:line-through;color:#888;">Rs. ${Number(prod.mrp).toLocaleString('en-IN')}</span>` : '';
+        el.innerHTML = `
           <div class="product-info">
             <div class="product-title">${escapeHtml(prod.title)}</div>
-            <div class="product-desc">${escapeHtml(prod.desc)}</div>
+            ${prod.desc ? `<div class="product-desc">${escapeHtml(prod.desc)}</div>` : ''}
             <div class="product-meta">
-              <strong>Price:</strong> Rs. ${Number(prod.price).toLocaleString()}${mrpText} |
-              <strong>Stock:</strong> ${escapeHtml(prod.stock || 'In Stock')}<br/>
-              ${prod.color ? `<strong>Color:</strong> ${escapeHtml(prod.color)} | ` : ''}
-              ${prod.size ? `<strong>Size:</strong> ${escapeHtml(prod.size)} | ` : ''}
-              ${prod.material ? `<strong>Material:</strong> ${escapeHtml(prod.material)}` : ''}
+              <strong>Category:</strong> ${escapeHtml(prod.category)} |
+              <strong>Price:</strong> Rs. ${Number(prod.price).toLocaleString('en-IN')}${mrpHtml}
+              ${prod.color ? ` | <strong>Color:</strong> ${escapeHtml(prod.color)}` : ''}
+              ${prod.size ? ` | <strong>Size:</strong> ${escapeHtml(prod.size)}` : ''}
             </div>
           </div>
           <img class="product-thumb" src="${escapeHtml(prod.image)}" alt="${escapeHtml(prod.title)}" onerror="this.style.visibility='hidden'" />
@@ -343,7 +369,7 @@
             <button type="button" class="delete-btn" onclick="deleteProduct(${i})">Delete</button>
           </div>
         `;
-        productsList.appendChild(prodElem);
+        productsList.appendChild(el);
       });
     }
 
@@ -351,33 +377,35 @@
       const prod = products[idx];
       document.getElementById('productIndex').value = idx;
       document.getElementById('titleInput').value = prod.title || '';
-      document.getElementById('descInput').value = prod.desc || '';
+      document.getElementById('categoryInput').value = prod.category || 'Bucket Bags';
       document.getElementById('priceInput').value = prod.price ?? '';
       document.getElementById('mrpInput').value = prod.mrp ?? '';
+      document.getElementById('imageInput').value = prod.image || '';
+      document.getElementById('descInput').value = prod.desc || '';
       document.getElementById('colorInput').value = prod.color || '';
       document.getElementById('sizeInput').value = prod.size || '';
-      document.getElementById('materialInput').value = prod.material || '';
-      document.getElementById('stockInput').value = prod.stock || 'In Stock';
-      document.getElementById('imageInput').value = prod.image || '';
       submitBtn.textContent = 'Update Yarn Bag';
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function deleteProduct(idx) {
-      if (confirm(`Are you sure you want to delete "${products[idx].title}"?`)) {
+      if (confirm(`Delete "${products[idx].title}"?`)) {
         products.splice(idx, 1);
         saveProducts();
         renderProducts();
       }
     }
 
-    document.getElementById('downloadJsonBtn').addEventListener('click', () => {
-      if (!products.length) {
-        alert('No yarn bags available to download.');
-        return;
+    document.getElementById('loadDefaultsBtn').addEventListener('click', () => {
+      if (confirm('Replace current list with the 8 starter bags from Yarn-bags.html?')) {
+        products = structuredClone(STARTER_BAGS);
+        saveProducts();
+        renderProducts();
       }
-      const dataStr = JSON.stringify(products, null, 2);
-      const blob = new Blob([dataStr], { type: 'application/json' });
+    });
+
+    document.getElementById('downloadJsonBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(products, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -389,10 +417,7 @@
     });
 
     const importFileInput = document.getElementById('importFileInput');
-    document.getElementById('importJsonBtn').addEventListener('click', () => {
-      importFileInput.click();
-    });
-
+    document.getElementById('importJsonBtn').addEventListener('click', () => importFileInput.click());
     importFileInput.addEventListener('change', (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
@@ -400,15 +425,11 @@
       reader.onload = () => {
         try {
           const parsed = JSON.parse(reader.result);
-          if (!Array.isArray(parsed)) {
-            alert('JSON file must be an array of yarn bag products.');
-            return;
-          }
+          if (!Array.isArray(parsed)) return alert('JSON must be an array.');
           products = parsed;
           saveProducts();
           renderProducts();
-          alert(`Loaded ${products.length} yarn bag(s).`);
-        } catch (err) {
+        } catch {
           alert('Invalid JSON file.');
         }
       };
