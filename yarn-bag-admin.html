@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Magpie Arts — Yarn Bag Admin Editor</title>
+  <style>
+    :root {
+      --bg: #f6f4f0;
+      --card: #ffffff;
+      --text: #1f2421;
+      --muted: #6b7280;
+      --accent: #2c5e4f;
+      --accent-hover: #21493d;
+      --border: #e2e0da;
+      --danger: #b91c1c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    header h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .card h2 {
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #374151;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(44, 94, 79, 0.14);
+    }
+
+    textarea { resize: vertical; min-height: 84px; }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-secondary {
+      background: #eceae4;
+      color: var(--text);
+    }
+    .btn-secondary:hover { background: #dfdcd4; }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: var(--danger);
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+
+    /* Live Preview Card */
+    .preview-img-box {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #f0eee9;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      border: 1px dashed var(--border);
+    }
+
+    .preview-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .preview-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 99px;
+      background: #e6f0ec;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .preview-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .preview-price {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .price-now { font-size: 1.25rem; font-weight: 700; color: var(--accent); }
+    .price-mrp { font-size: 0.9rem; color: var(--muted); text-decoration: line-through; }
+
+    .preview-desc {
+      font-size: 0.9rem;
+      color: #4b5563;
+      margin-bottom: 12px;
+      white-space: pre-line;
+    }
+
+    .spec-list {
+      list-style: none;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      font-size: 0.86rem;
+    }
+
+    .spec-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+      border-bottom: 1px solid #f2f0eb;
+    }
+
+    .spec-list span:first-child { color: var(--muted); }
+    .spec-list span:last-child { font-weight: 600; text-align: right; }
+
+    .code-box {
+      background: #1a1d1f;
+      color: #e5e7eb;
+      padding: 12px;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      overflow-x: auto;
+      max-height: 240px;
+      white-space: pre;
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
+      margin-bottom: 8px;
+      align-items: center;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #1f2421;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Magpie Arts — Yarn Bag Admin</h1>
+        <p>Edit product image and details, preview live, and export JSON for your GitHub Pages catalog.</p>
+      </div>
+      <div class="btn-row" style="margin-top:0">
+        <button class="btn-secondary" id="resetBtn">Reset Draft</button>
+        <button class="btn-primary" id="downloadBtn">Download JSON</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <!-- Left: Editor Form -->
+      <div>
+        <div class="card">
+          <h2>1. Basic Info</h2>
+          <div class="grid-2">
+            <div class="field">
+              <label for="prodId">Product ID / Slug</label>
+              <input type="text" id="prodId" value="tshirt-yarn-bag-01" />
+            </div>
+            <div class="field">
+              <label for="stockStatus">Stock Status</label>
+              <select id="stockStatus">
+                <option value="In Stock">In Stock</option>
+                <option value="Made to Order">Made to Order</option>
+                <option value="Low Stock">Low Stock</option>
+                <option value="Out of Stock">Out of Stock</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="prodTitle">Product Title</label>
+            <input type="text" id="prodTitle" value="Handmade T-Shirt Yarn Bag" />
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="price">Selling Price (₹)</label>
+              <input type="number" id="price" value="799" />
+            </div>
+            <div class="field">
+              <label for="mrp">MRP / Original Price (₹)</label>
+              <input type="number" id="mrp" value="999" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="description">Description</label>
+            <textarea id="description">Handcrafted crochet bag made with durable, eco-friendly T-shirt yarn. Lightweight yet sturdy for everyday essentials.</textarea>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>2. Product Image</h2>
+          <div class="field">
+            <label for="imageUrl">Image Path or URL (for GitHub JSON)</label>
+            <input type="text" id="imageUrl" placeholder="e.g. images/yarn-bag.jpg or https://..." />
+          </div>
+          <div class="field">
+            <label for="imageFile">Or pick a local image to preview (optional)</label>
+            <input type="file" id="imageFile" accept="image/*" />
+          </div>
+          <div class="field">
+            <label for="altText">Image Alt Text</label>
+            <input type="text" id="altText" value="Handmade T-Shirt Yarn Bag" />
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>3. Specifications</h2>
+          <div id="specsContainer"></div>
+          <button class="btn-secondary" id="addSpecBtn">+ Add Spec Row</button>
+        </div>
+
+        <div class="card">
+          <h2>4. Generated JSON</h2>
+          <pre class="code-box" id="jsonOutput"></pre>
+          <div class="btn-row">
+            <button class="btn-primary" id="copyBtn">Copy JSON</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Live Preview -->
+      <div>
+        <div class="card" style="position: sticky; top: 20px;">
+          <h2>Live Storefront Preview</h2>
+          <div class="preview-img-box" id="previewImgBox">
+            <span style="color:#6b7280; font-size:0.85rem;">No image selected</span>
+          </div>
+          <span class="preview-badge" id="prevStock">In Stock</span>
+          <div class="preview-title" id="prevTitle">Handmade T-Shirt Yarn Bag</div>
+          <div class="preview-price">
+            <span class="price-now" id="prevPrice">₹799</span>
+            <span class="price-mrp" id="prevMrp">₹999</span>
+          </div>
+          <p class="preview-desc" id="prevDesc"></p>
+          <ul class="spec-list" id="prevSpecs"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copied to clipboard!</div>
+
+  <script>
+    const STORAGE_KEY = "magpie_yarn_bag_admin_draft_v1";
+
+    const defaultData = {
+      id: "tshirt-yarn-bag-01",
+      title: "Handmade T-Shirt Yarn Bag",
+      price: 799,
+      mrp: 999,
+      stock: "In Stock",
+      image: "images/yarn-bag.jpg",
+      alt: "Handmade T-Shirt Yarn Bag",
+      description: "Handcrafted crochet bag made with durable, eco-friendly T-shirt yarn. Lightweight yet sturdy for everyday essentials.",
+      specs: [
+        { key: "Material", value: "Recycled T-Shirt Yarn" },
+        { key: "Color", value: "Custom" },
+        { key: "Dimensions", value: "9 x 7 inches" },
+        { key: "Care", value: "Gentle hand wash" }
+      ]
+    };
+
+    let state = loadState();
+    let localPreviewDataUrl = "";
+
+    const els = {
+      prodId: document.getElementById("prodId"),
+      stockStatus: document.getElementById("stockStatus"),
+      prodTitle: document.getElementById("prodTitle"),
+      price: document.getElementById("price"),
+      mrp: document.getElementById("mrp"),
+      description: document.getElementById("description"),
+      imageUrl: document.getElementById("imageUrl"),
+      imageFile: document.getElementById("imageFile"),
+      altText: document.getElementById("altText"),
+      specsContainer: document.getElementById("specsContainer"),
+      addSpecBtn: document.getElementById("addSpecBtn"),
+      jsonOutput: document.getElementById("jsonOutput"),
+      copyBtn: document.getElementById("copyBtn"),
+      downloadBtn: document.getElementById("downloadBtn"),
+      resetBtn: document.getElementById("resetBtn"),
+      previewImgBox: document.getElementById("previewImgBox"),
+      prevStock: document.getElementById("prevStock"),
+      prevTitle: document.getElementById("prevTitle"),
+      prevPrice: document.getElementById("prevPrice"),
+      prevMrp: document.getElementById("prevMrp"),
+      prevDesc: document.getElementById("prevDesc"),
+      prevSpecs: document.getElementById("prevSpecs"),
+      toast: document.getElementById("toast")
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        return saved ? JSON.parse(saved) : structuredClone(defaultData);
+      } catch {
+        return structuredClone(defaultData);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      els.toast.textContent = msg;
+      els.toast.classList.add("show");
+      setTimeout(() => els.toast.classList.remove("show"), 1800);
+    }
+
+    function syncFormFromState() {
+      els.prodId.value = state.id || "";
+      els.stockStatus.value = state.stock || "In Stock";
+      els.prodTitle.value = state.title || "";
+      els.price.value = state.price ?? "";
+      els.mrp.value = state.mrp ?? "";
+      els.description.value = state.description || "";
+      els.imageUrl.value = state.image || "";
+      els.altText.value = state.alt || "";
+      renderSpecInputs();
+      renderPreviewAndJson();
+    }
+
+    function renderSpecInputs() {
+      els.specsContainer.innerHTML = "";
+      state.specs.forEach((spec, idx) => {
+        const row = document.createElement("div");
+        row.className = "spec-row";
+        row.innerHTML = `
+          <input type="text" placeholder="Label (e.g. Size)" value="${escapeAttr(spec.key)}" data-idx="${idx}" data-field="key" />
+          <input type="text" placeholder="Value (e.g. 9 x 7 in)" value="${escapeAttr(spec.value)}" data-idx="${idx}" data-field="value" />
+          <button class="btn-danger" data-remove="${idx}" title="Remove row">✕</button>
+        `;
+        els.specsContainer.appendChild(row);
+      });
+
+      els.specsContainer.querySelectorAll("input").forEach(input => {
+        input.addEventListener("input", (e) => {
+          const i = Number(e.target.dataset.idx);
+          const f = e.target.dataset.field;
+          state.specs[i][f] = e.target.value;
+          saveState();
+          renderPreviewAndJson();
+        });
+      });
+
+      els.specsContainer.querySelectorAll("[data-remove]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          const i = Number(e.target.dataset.remove);
+          state.specs.splice(i, 1);
+          saveState();
+          renderSpecInputs();
+          renderPreviewAndJson();
+        });
+      });
+    }
+
+    function renderPreviewAndJson() {
+      els.prevStock.textContent = state.stock;
+      els.prevTitle.textContent = state.title || "Untitled Product";
+      els.prevPrice.textContent = state.price !== "" ? `₹${state.price}` : "";
+      els.prevMrp.textContent = state.mrp ? `₹${state.mrp}` : "";
+      els.prevMrp.style.display = state.mrp ? "inline" : "none";
+      els.prevDesc.textContent = state.description || "";
+
+      const imgSrc = localPreviewDataUrl || state.image;
+      if (imgSrc) {
+        els.previewImgBox.innerHTML = `<img src="${escapeAttr(imgSrc)}" alt="${escapeAttr(state.alt || state.title)}" onerror="this.parentElement.innerHTML='<span style=&quot;color:#6b7280;font-size:0.85rem;&quot;>Image not found at path (pick a local file to preview)</span>'">`;
+      } else {
+        els.previewImgBox.innerHTML = `<span style="color:#6b7280; font-size:0.85rem;">No image selected</span>`;
+      }
+
+      els.prevSpecs.innerHTML = state.specs
+        .filter(s => s.key || s.value)
+        .map(s => `<li><span>${escapeHtml(s.key)}</span><span>${escapeHtml(s.value)}</span></li>`)
+        .join("");
+
+      const exportObj = {
+        id: state.id,
+        title: state.title,
+        price: Number(state.price) || 0,
+        mrp: state.mrp ? Number(state.mrp) : null,
+        stock: state.stock,
+        image: state.image,
+        alt: state.alt,
+        description: state.description,
+        specs: state.specs.reduce((acc, s) => {
+          if (s.key.trim()) acc[s.key.trim()] = s.value.trim();
+          return acc;
+        }, {})
+      };
+
+      els.jsonOutput.textContent = JSON.stringify(exportObj, null, 2);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+    function escapeAttr(str) {
+      return escapeHtml(str);
+    }
+
+    // Bind input events
+    const bindings = [
+      ["prodId", "id"],
+      ["stockStatus", "stock"],
+      ["prodTitle", "title"],
+      ["price", "price"],
+      ["mrp", "mrp"],
+      ["description", "description"],
+      ["imageUrl", "image"],
+      ["altText", "alt"]
+    ];
+    bindings.forEach(([elId, key]) => {
+      els[elId].addEventListener("input", () => {
+        if (key === "image") localPreviewDataUrl = "";
+        state[key] = els[elId].value;
+        saveState();
+        renderPreviewAndJson();
+      });
+    });
+
+    els.imageFile.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        localPreviewDataUrl = reader.result;
+        if (!els.imageUrl.value.trim()) {
+          state.image = `images/${file.name}`;
+          els.imageUrl.value = state.image;
+          saveState();
+        }
+        renderPreviewAndJson();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    els.addSpecBtn.addEventListener("click", () => {
+      state.specs.push({ key: "", value: "" });
+      saveState();
+      renderSpecInputs();
+      renderPreviewAndJson();
+    });
+
+    els.copyBtn.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(els.jsonOutput.textContent);
+      showToast("JSON copied to clipboard!");
+    });
+
+    els.downloadBtn.addEventListener("click", () => {
+      const blob = new Blob([els.jsonOutput.textContent], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${state.id || "yarn-bag"}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("JSON downloaded!");
+    });
+
+    els.resetBtn.addEventListener("click", () => {
+      localPreviewDataUrl = "";
+      state = structuredClone(defaultData);
+      saveState();
+      syncFormFromState();
+      showToast("Draft reset");
+    });
+
+    syncFormFromState();
+  </script>
+</body>
+</html>
